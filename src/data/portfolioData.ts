@@ -49,6 +49,7 @@ export interface PortfolioData {
     stats: {
       label: string;
       value: string;
+      highlight?: boolean;
     }[];
   };
   skills: SkillCategory[];
@@ -61,7 +62,7 @@ export const portfolioData: PortfolioData = {
   personal: {
     name: "Hariharan Sriram",
     fullName: "Hariharan Kurathallvar Sriram",
-    title: "Mid-Level Software Engineer",
+    title: "Software Engineer",
     organization: "UKRI STFC (ISIS)",
     location: "United Kingdom",
     phone: "",
@@ -69,12 +70,11 @@ export const portfolioData: PortfolioData = {
     linkedin: "https://linkedin.com/in/hariharan-kurathallvar-sriram",
     resumeUrl: "",
     summary:
-      "Versatile and high-impact Mid-Level Software Engineer with 3.5 years of experience at UKRI STFC (ISIS), specializing in full-stack web development, legacy system modernization, and platform/DevOps engineering. Proven track record of taking complex systems from initial architecture to production, including legacy microservice refactoring under tight deadlines, Next.js frontend delivery, and baremetal Kubernetes developer platform deployment. Skilled across Java (Spring Boot), Node.js, Next.js/TypeScript, SQL, Kubernetes, and GitOps automation.",
+      "Versatile and high-impact Software Engineer at UKRI STFC (ISIS), specializing in full-stack web development, legacy system modernization, and platform/DevOps engineering. Proven track record of taking complex systems from initial architecture to production, including legacy microservice refactoring under tight deadlines, Next.js frontend delivery, and baremetal Kubernetes developer platform deployment. Skilled across Java (Spring Boot), Node.js, Next.js/TypeScript, SQL, Kubernetes, and GitOps automation.",
     stats: [
-      { label: "Years Experience", value: "3.5+" },
-      { label: "Production K8s", value: "100% On-Prem" },
-      { label: "Legacy Rewrites", value: "2 Major Apps" },
-      { label: "Primary Stack", value: "Next.js / K8s / Java" },
+      { value: "100% On-Prem", label: "Production Baremetal K8s", highlight: false },
+      { value: "3-Zone HA", label: "Multi-Hypervisor Failover", highlight: true },
+      { value: "eBPF / GitOps", label: "Cilium Mesh · ArgoCD · LGTM", highlight: true },
     ],
   },
   skills: [

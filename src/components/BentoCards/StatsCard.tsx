@@ -6,14 +6,7 @@ import { portfolioData } from "@/data/portfolioData";
 import EqualizerIcon from "@mui/icons-material/Equalizer";
 
 export const StatsCard: React.FC = () => {
-  // Curated high-signal infrastructure metrics for Platform Engineering & Quant Trading recruiters
-  // Derived directly from candidate's STFC baremetal K8s, GitOps, and 3-zone cluster achievements
-  const displayStats = [
-    { value: "3.5+", label: "Years Experience (STFC)", highlight: true },
-    { value: "100% On-Prem", label: "Production Baremetal K8s", highlight: false },
-    { value: "3-Zone HA", label: "Multi-Hypervisor Failover", highlight: false },
-    { value: "eBPF / GitOps", label: "Cilium Mesh • ArgoCD • LGTM", highlight: true },
-  ];
+  const displayStats = portfolioData.personal.stats;
 
   return (
     <Card
