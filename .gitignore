@@ -42,3 +42,11 @@ next-env.d.ts
 
 #IDE
 .idea
+
+# skills
+.agents/
+.skills/
+skills-lock.json
+
+# recruiter review
+RECRUITER_CRITIQUE.md
