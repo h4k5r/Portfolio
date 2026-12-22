@@ -4,107 +4,122 @@ import React from "react";
 import { Box } from "@mui/material";
 import { HeroCard } from "@/components/BentoCards/HeroCard";
 import { StatsCard } from "@/components/BentoCards/StatsCard";
-import { SkillsCard } from "@/components/BentoCards/SkillsCard";
+import { PlatformTopology } from "@/components/PlatformTopology/PlatformTopology";
 import { ExperienceCard } from "@/components/BentoCards/ExperienceCard";
 import { ProjectsCard } from "@/components/BentoCards/ProjectsCard";
+import { SkillsCard } from "@/components/BentoCards/SkillsCard";
+import { CertificationsCard } from "@/components/BentoCards/CertificationsCard";
 import { EducationCard } from "@/components/BentoCards/EducationCard";
 import { ContactCard } from "@/components/BentoCards/ContactCard";
 
+const FRAME_SX = {
+  width: "100%",
+  maxWidth: "1200px",
+  mx: "auto",
+  borderLeft: { lg: "1px solid #22262C" },
+  borderRight: { lg: "1px solid #22262C" },
+};
+
+const BAND_SX = {
+  width: "100%",
+  borderBottom: "1px solid #22262C",
+};
+
 export const BentoGrid: React.FC = () => {
   return (
-    <Box
-      sx={{
-        width: "100%",
-        maxWidth: "1280px",
-        mx: "auto",
-        px: { xs: 1.25, sm: 3 },
-        pb: 8,
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: { xs: 2, sm: 2.5 },
-          width: "100%",
-          alignItems: "stretch",
-        }}
-      >
-        {/* Row 1: HeroCard (66.6%) + StatsCard (33.3%) */}
+    <Box id="top" sx={{ width: "100%" }}>
+      {/* Band 1: Hero Thesis + Platform Snapshot */}
+      <Box component="section" aria-label="Introduction" sx={BAND_SX}>
         <Box
           sx={{
-            width: { xs: "100%", md: "calc(66.666% - 10px)" },
-            flex: { xs: "1 1 100%", md: "1 1 calc(66.666% - 10px)" },
-            minWidth: 0,
-            maxWidth: "100%",
+            ...FRAME_SX,
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "minmax(0, 8fr) minmax(0, 4fr)",
+            },
+            alignItems: "stretch",
           }}
         >
           <HeroCard />
-        </Box>
-        <Box
-          sx={{
-            width: { xs: "100%", md: "calc(33.333% - 10px)" },
-            flex: { xs: "1 1 100%", md: "1 1 calc(33.333% - 10px)" },
-            minWidth: 0,
-            maxWidth: "100%",
-          }}
-        >
           <StatsCard />
         </Box>
+      </Box>
 
-        {/* Row 2: ExperienceCard (58.3%) + SkillsCard (41.6%) — Immediately after Hero per Recruiter Blueprint! */}
-        <Box
-          sx={{
-            width: { xs: "100%", md: "calc(58.333% - 10px)" },
-            flex: { xs: "1 1 100%", md: "1 1 calc(58.333% - 10px)" },
-            minWidth: 0,
-            maxWidth: "100%",
-          }}
-        >
+      {/* Band 2: Infrastructure Stack */}
+      <Box
+        component="section"
+        id="architecture"
+        aria-labelledby="architecture-heading"
+        sx={BAND_SX}
+      >
+        <Box sx={FRAME_SX}>
+          <PlatformTopology />
+        </Box>
+      </Box>
+
+      {/* Band 3: Professional Experience */}
+      <Box
+        component="section"
+        id="experience"
+        aria-labelledby="experience-heading"
+        sx={BAND_SX}
+      >
+        <Box sx={FRAME_SX}>
           <ExperienceCard />
         </Box>
-        <Box
-          sx={{
-            width: { xs: "100%", md: "calc(41.666% - 10px)" },
-            flex: { xs: "1 1 100%", md: "1 1 calc(41.666% - 10px)" },
-            minWidth: 0,
-            maxWidth: "100%",
-          }}
-        >
-          <SkillsCard />
-        </Box>
+      </Box>
 
-        {/* Row 3: ProjectsCard (100% FULL WIDTH — Dynamic Flex Space Allocation) */}
-        <Box
-          sx={{
-            width: "100%",
-            flex: "1 1 100%",
-            minWidth: 0,
-            maxWidth: "100%",
-          }}
-        >
+      {/* Band 4: Platform Infrastructure & Modernized Workloads */}
+      <Box
+        component="section"
+        id="systems"
+        aria-labelledby="systems-heading"
+        sx={BAND_SX}
+      >
+        <Box sx={FRAME_SX}>
           <ProjectsCard />
         </Box>
+      </Box>
 
-        {/* Row 4: EducationCard (41.6%) + ContactCard (58.3%) — Professional Closing Footer Row */}
+      {/* Band 5: Technical Capabilities Matrix */}
+      <Box
+        component="section"
+        id="capabilities"
+        aria-labelledby="capabilities-heading"
+        sx={BAND_SX}
+      >
+        <Box sx={FRAME_SX}>
+          <SkillsCard />
+        </Box>
+      </Box>
+
+      {/* Band 6: CNCF Certifications + Education */}
+      <Box sx={BAND_SX}>
         <Box
           sx={{
-            width: { xs: "100%", md: "calc(41.666% - 10px)" },
-            flex: { xs: "1 1 100%", md: "1 1 calc(41.666% - 10px)" },
-            minWidth: 0,
-            maxWidth: "100%",
+            ...FRAME_SX,
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "minmax(0, 7fr) minmax(0, 5fr)",
+            },
+            alignItems: "stretch",
           }}
         >
+          <CertificationsCard />
           <EducationCard />
         </Box>
-        <Box
-          sx={{
-            width: { xs: "100%", md: "calc(58.333% - 10px)" },
-            flex: { xs: "1 1 100%", md: "1 1 calc(58.333% - 10px)" },
-            minWidth: 0,
-            maxWidth: "100%",
-          }}
-        >
+      </Box>
+
+      {/* Band 7: Closing Contact Band */}
+      <Box
+        component="section"
+        id="contact"
+        aria-labelledby="contact-heading"
+        sx={{ width: "100%" }}
+      >
+        <Box sx={FRAME_SX}>
           <ContactCard />
         </Box>
       </Box>

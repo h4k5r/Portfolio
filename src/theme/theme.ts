@@ -2,123 +2,137 @@
 
 import { createTheme } from "@mui/material/styles";
 
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
 export const theme = createTheme({
   palette: {
     mode: "dark",
     background: {
-      default: "#0D1117", // Obsidian Graphite Slate base
-      paper: "#161B22",   // Tactile Anodized Slate surface
+      default: "#0A0B0D",
+      paper: "#101215",
     },
     primary: {
-      main: "#D29922",    // Burnished Amber Gold signature accent
-      contrastText: "#0D1117",
+      main: "#4C8DFF",
+      contrastText: "#0A0B0D",
     },
     secondary: {
-      main: "#3FB950",    // Telemetry Status Emerald
-      contrastText: "#0D1117",
+      main: "#34B27B",
+      contrastText: "#0A0B0D",
     },
     text: {
-      primary: "#F0F3F6", // Porcelain Oyster White
-      secondary: "#8B949E", // Precision Meter Technical Gray
+      primary: "#F2F4F7",
+      secondary: "#8E95A0",
     },
-    divider: "rgba(240, 243, 246, 0.08)",
+    divider: "#22262C",
   },
   typography: {
-    fontFamily: [
-      "var(--font-jakarta)",
-      "-apple-system",
-      "BlinkMacSystemFont",
-      "sans-serif",
-    ].join(","),
+    fontFamily: "var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif",
     h1: {
-      fontFamily: "var(--font-syne), sans-serif",
-      fontWeight: 700,
+      fontFamily: "var(--font-geist), sans-serif",
+      fontWeight: 500,
       letterSpacing: "-0.03em",
     },
     h2: {
-      fontFamily: "var(--font-syne), sans-serif",
-      fontWeight: 700,
+      fontFamily: "var(--font-geist), sans-serif",
+      fontWeight: 500,
       letterSpacing: "-0.02em",
     },
     h3: {
-      fontFamily: "var(--font-syne), sans-serif",
-      fontWeight: 600,
-      letterSpacing: "-0.02em",
+      fontFamily: "var(--font-geist), sans-serif",
+      fontWeight: 500,
+      letterSpacing: "0",
     },
     h4: {
-      fontFamily: "var(--font-syne), sans-serif",
-      fontWeight: 600,
+      fontFamily: "var(--font-geist), sans-serif",
+      fontWeight: 500,
     },
     h5: {
-      fontFamily: "var(--font-syne), sans-serif",
-      fontWeight: 600,
+      fontFamily: "var(--font-geist), sans-serif",
+      fontWeight: 500,
     },
     h6: {
-      fontFamily: "var(--font-syne), sans-serif",
-      fontWeight: 600,
+      fontFamily: "var(--font-geist), sans-serif",
+      fontWeight: 500,
+    },
+    overline: {
+      fontFamily: "var(--font-geist-mono), monospace",
+      fontWeight: 400,
+      fontSize: "0.75rem",
+      letterSpacing: "0.01em",
+      textTransform: "none",
+      lineHeight: 1.4,
     },
     button: {
       textTransform: "none",
-      fontWeight: 600,
-      fontFamily: [
-        "var(--font-jetbrains-mono)",
-        "monospace",
-      ].join(","),
+      fontWeight: 500,
+      fontFamily: "var(--font-geist-mono), monospace",
     },
   },
   shape: {
-    borderRadius: 14,
+    borderRadius: 0,
   },
   components: {
     MuiCard: {
       styleOverrides: {
         root: {
-          backgroundColor: "rgba(22, 27, 34, 0.88)",
+          backgroundColor: "#101215",
           backgroundImage: "none",
-          backdropFilter: "blur(16px)",
-          border: "1px solid rgba(240, 243, 246, 0.08)",
-          boxShadow: "0 12px 28px -6px rgba(0, 0, 0, 0.65)",
-          transition: "all 0.28s cubic-bezier(0.16, 1, 0.3, 1)",
-          "&:hover": {
-            borderColor: "rgba(210, 153, 34, 0.45)",
-            boxShadow:
-              "0 18px 36px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(210, 153, 34, 0.25)",
-            transform: "translateY(-2px)",
-          },
+          border: "1px solid #22262C",
+          borderRadius: 0,
+          boxShadow: "none",
         },
       },
     },
     MuiChip: {
       styleOverrides: {
         root: {
-          fontFamily: "var(--font-jetbrains-mono), monospace",
-          fontWeight: 500,
-          borderRadius: 6,
-          border: "1px solid rgba(240, 243, 246, 0.12)",
-          backgroundColor: "rgba(13, 17, 23, 0.65)",
-          color: "#F0F3F6",
-          transition: "all 0.2s ease",
-          "&:hover": {
-            backgroundColor: "rgba(210, 153, 34, 0.15)",
-            borderColor: "rgba(210, 153, 34, 0.6)",
-            color: "#F0F3F6",
-          },
+          fontFamily: "var(--font-geist-mono), monospace",
+          fontWeight: 400,
+          borderRadius: 0,
+          border: "1px solid #22262C",
+          backgroundColor: "#101215",
+          color: "#C8CDD5",
+          height: "auto",
+          minHeight: 28,
+          maxWidth: "100%",
+          transition: `border-color 150ms ${EASE}, color 150ms ${EASE}`,
+        },
+        label: {
+          whiteSpace: "normal",
+          overflowWrap: "anywhere",
+          paddingTop: 4,
+          paddingBottom: 4,
+          paddingLeft: 10,
+          paddingRight: 10,
+          fontSize: "0.75rem",
+          lineHeight: 1.35,
         },
       },
     },
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: 8,
+          borderRadius: 0,
           padding: "8px 20px",
-          fontWeight: 600,
-          fontFamily: "var(--font-jetbrains-mono), monospace",
+          fontWeight: 500,
+          fontFamily: "var(--font-geist-mono), monospace",
+          boxShadow: "none",
+          transition: `background-color 150ms ${EASE}, border-color 150ms ${EASE}, color 150ms ${EASE}`,
         },
         contained: {
-          boxShadow: "0 4px 15px rgba(210, 153, 34, 0.22)",
+          boxShadow: "none",
           "&:hover": {
-            boxShadow: "0 6px 20px rgba(210, 153, 34, 0.38)",
+            boxShadow: "none",
           },
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          borderRadius: 0,
+          textTransform: "none",
+          fontFamily: "var(--font-geist-mono), monospace",
         },
       },
     },

@@ -1,217 +1,181 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  Card,
-  CardContent,
-  Typography,
-  Box,
-  Tabs,
-  Tab,
-  Chip,
-} from "@mui/material";
-import CodeIcon from "@mui/icons-material/Code";
+import React from "react";
+import { Typography, Box, Chip } from "@mui/material";
 import { portfolioData } from "@/data/portfolioData";
 
 export const SkillsCard: React.FC = () => {
-  const [activeTab, setActiveTab] = useState(0);
-  const categories = portfolioData.skills;
-
-  const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
-    setActiveTab(newValue);
-  };
+  const coreCategories = portfolioData.skills.slice(0, 4);
+  const supportingCategories = portfolioData.skills.slice(4);
 
   return (
-    <Card
-      id="skills"
-      sx={{
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        p: 0,
-        border: "1px solid rgba(240, 243, 246, 0.08)",
-      }}
-    >
+    <Box>
       <Box
         sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          px: { xs: 2, md: 2.5 },
-          py: 1,
-          borderBottom: "1px solid rgba(240, 243, 246, 0.06)",
-          background: "rgba(13, 17, 23, 0.4)",
-          fontFamily: "var(--font-jetbrains-mono), monospace",
-          fontSize: "0.72rem",
-          color: "#8B949E",
+          px: { xs: 2, sm: 3, md: 4 },
+          py: { xs: 3, md: 4 },
+          borderBottom: "1px solid #22262C",
         }}
       >
-        <span>// [02. HARDWARE &amp; INFRASTRUCTURE MATRIX]</span>
-        <span style={{ color: "#D29922" }}>SYS.CAPABILITIES</span>
-      </Box>
-
-      <CardContent
-        sx={{
-          p: { xs: 2, md: 2.5 },
-          flexGrow: 1,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-        }}
-      >
-        <Box>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              mb: 2,
-            }}
-          >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              <CodeIcon sx={{ color: "#D29922" }} fontSize="small" />
-              <Typography
-                variant="h6"
-                className="font-display"
-                sx={{
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.08em",
-                  color: "#D29922",
-                }}
-              >
-                Technical Specializations
-              </Typography>
-            </Box>
-          </Box>
-
-          <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 2.5 }}>
-            <Tabs
-              value={activeTab}
-              onChange={handleTabChange}
-              variant="scrollable"
-              scrollButtons="auto"
-              allowScrollButtonsMobile={true}
-              textColor="primary"
-              indicatorColor="primary"
-              sx={{
-                minHeight: 44,
-                "& .MuiTabScrollButton-root": {
-                  color: "#D29922",
-                  opacity: 0.95,
-                  transition: "all 0.2s ease",
-                  "&:hover": {
-                    backgroundColor: "rgba(210, 153, 34, 0.15)",
-                    color: "#F0F3F6",
-                  },
-                  "&.Mui-disabled": {
-                    opacity: 0.25,
-                  },
-                },
-                "& .MuiTab-root": {
-                  minHeight: 44,
-                  py: 1,
-                  px: { xs: 1.25, sm: 1.5 },
-                  fontSize: { xs: "0.74rem", sm: "0.78rem" },
-                  fontWeight: 600,
-                  color: "#8B949E",
-                  fontFamily: "var(--font-jetbrains-mono), monospace",
-                  "&.Mui-selected": {
-                    color: "#D29922",
-                  },
-                },
-              }}
-            >
-              {categories.map((cat, idx) => (
-                <Tab key={idx} label={cat.category} />
-              ))}
-            </Tabs>
-          </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: { xs: 1, sm: 1.2 },
-              minHeight: "120px",
-              alignContent: "flex-start",
-            }}
-          >
-            {categories[activeTab].skills.map((skill, idx) => (
-              <Chip
-                key={idx}
-                label={skill}
-                sx={{
-                  px: 0.5,
-                  py: { xs: 1.75, sm: 2 },
-                  fontSize: { xs: "0.78rem", sm: "0.85rem" },
-                  fontWeight: 600,
-                  borderColor: "rgba(240, 243, 246, 0.12)",
-                  backgroundColor: "rgba(13, 17, 23, 0.65)",
-                  color: "#F0F3F6",
-                  transition: "all 0.2s ease",
-                  "&:hover": {
-                    transform: "translateY(-2px)",
-                    borderColor: "rgba(210, 153, 34, 0.5)",
-                    backgroundColor: "rgba(210, 153, 34, 0.12)",
-                    color: "#F0F3F6",
-                  },
-                }}
-              />
-            ))}
-          </Box>
-        </Box>
-
-        {/* Clear Core Production Competencies — Human readable, no confusing AI techno-babble */}
-        <Box
+        <Typography
+          variant="overline"
+          sx={{ display: "block", color: "#4C8DFF", mb: 1 }}
+        >
+          Capabilities matrix
+        </Typography>
+        <Typography
+          id="capabilities-heading"
+          variant="h2"
           sx={{
-            mt: 4,
-            pt: 2.5,
-            borderTop: "1px solid rgba(240, 243, 246, 0.08)",
-            display: "flex",
-            flexDirection: "column",
-            gap: 1.25,
+            fontFamily: "var(--font-geist), sans-serif",
+            fontSize: { xs: "1.5rem", sm: "1.875rem", md: "2rem" },
+            fontWeight: 500,
+            color: "#F2F4F7",
+            letterSpacing: "-0.02em",
+            lineHeight: 1.15,
           }}
         >
-          <Typography
-            sx={{
-              fontSize: "0.74rem",
-              fontWeight: 700,
-              color: "#8B949E",
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
-              fontFamily: "var(--font-jetbrains-mono), monospace",
-            }}
-          >
-            Core Production Stack
-          </Typography>
+          Technical specializations
+        </Typography>
+      </Box>
+
+      {/* Core Platform Sub-header */}
+      <Box
+        sx={{
+          px: { xs: 2, sm: 3, md: 4 },
+          py: 1.5,
+          bgcolor: "#0E1013",
+          borderBottom: "1px solid #22262C",
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: "var(--font-geist-mono), monospace",
+            fontSize: "0.75rem",
+            fontWeight: 400,
+            color: "#8E95A0",
+          }}
+        >
+          Core platform and infrastructure
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" },
+          gap: "1px",
+          bgcolor: "#22262C",
+          borderBottom: "1px solid #22262C",
+        }}
+      >
+        {coreCategories.map((cat) => (
           <Box
+            key={cat.category}
             sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
-              gap: 1.25,
+              p: { xs: 2, sm: 3 },
+              bgcolor: "#101215",
+              borderTop: "2px solid #4C8DFF",
             }}
           >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "#F0F3F6", fontSize: "0.78rem", fontWeight: 600 }}>
-              <span style={{ color: "#D29922", fontWeight: 800 }}>✓</span>
-              <span>Baremetal K8s &amp; Longhorn</span>
-            </Box>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "#F0F3F6", fontSize: "0.78rem", fontWeight: 600 }}>
-              <span style={{ color: "#3FB950", fontWeight: 800 }}>✓</span>
-              <span>GitOps (ArgoCD &amp; CI/CD)</span>
-            </Box>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "#F0F3F6", fontSize: "0.78rem", fontWeight: 600 }}>
-              <span style={{ color: "#58A6FF", fontWeight: 800 }}>✓</span>
-              <span>Next.js 16 (TypeScript / React)</span>
-            </Box>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "#F0F3F6", fontSize: "0.78rem", fontWeight: 600 }}>
-              <span style={{ color: "#D29922", fontWeight: 800 }}>✓</span>
-              <span>OpenTelemetry &amp; LGTM Stack</span>
+            <Typography
+              variant="h3"
+              sx={{
+                fontFamily: "var(--font-geist), sans-serif",
+                fontSize: "1rem",
+                fontWeight: 500,
+                color: "#F2F4F7",
+                mb: 2,
+              }}
+            >
+              {cat.category}
+            </Typography>
+            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+              {cat.skills.map((skill) => (
+                <Chip
+                  key={skill}
+                  label={skill}
+                  size="small"
+                  sx={{
+                    bgcolor: "#0A0B0D",
+                    borderColor: "#343A44",
+                    color: "#F2F4F7",
+                    borderRadius: 0,
+                  }}
+                />
+              ))}
             </Box>
           </Box>
-        </Box>
-      </CardContent>
-    </Card>
+        ))}
+      </Box>
+
+      {/* Supporting Sub-header */}
+      <Box
+        sx={{
+          px: { xs: 2, sm: 3, md: 4 },
+          py: 1.5,
+          bgcolor: "#0E1013",
+          borderBottom: "1px solid #22262C",
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: "var(--font-geist-mono), monospace",
+            fontSize: "0.75rem",
+            fontWeight: 400,
+            color: "#8E95A0",
+          }}
+        >
+          Supporting engineering
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
+          gap: "1px",
+          bgcolor: "#22262C",
+        }}
+      >
+        {supportingCategories.map((cat) => (
+          <Box
+            key={cat.category}
+            sx={{
+              p: { xs: 2, sm: 3 },
+              bgcolor: "#0A0B0D",
+            }}
+          >
+            <Typography
+              variant="h3"
+              sx={{
+                fontFamily: "var(--font-geist), sans-serif",
+                fontSize: "1rem",
+                fontWeight: 500,
+                color: "#C8CDD5",
+                mb: 2,
+              }}
+            >
+              {cat.category}
+            </Typography>
+            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+              {cat.skills.map((skill) => (
+                <Chip
+                  key={skill}
+                  label={skill}
+                  size="small"
+                  sx={{
+                    bgcolor: "#101215",
+                    borderColor: "#22262C",
+                    color: "#C8CDD5",
+                    borderRadius: 0,
+                  }}
+                />
+              ))}
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
   );
 };

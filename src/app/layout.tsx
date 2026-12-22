@@ -1,26 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ThemeRegistry from "@/theme/ThemeRegistry";
 
-const syne = Syne({
-  variable: "--font-syne",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
-  weight: ["600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
@@ -28,36 +22,48 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#0B0F19",
+  themeColor: "#0A0B0D",
 };
 
 export const metadata: Metadata = {
-  title: "Hariharan Kurathallvar Sriram | Software Engineer",
+  metadataBase: new URL("https://hari.engineer"),
+  title: "Hariharan Kurathallvar Sriram | Platform Engineer",
   description:
-    "Versatile Mid-Level Software Engineer at UKRI STFC (ISIS), specializing in full-stack Next.js development, legacy system modernization, and baremetal Kubernetes platform engineering.",
+    "Platform Engineer with 4+ years of production experience at UKRI STFC (ISIS Neutron and Muon Source). Kubestronaut (CKA, CKAD, CKS, KCSA, KCNA). Bare-metal Kubernetes, ArgoCD, Cilium, LGTM, OpenTelemetry, HashiCorp Vault.",
   keywords: [
     "Hariharan Sriram",
     "Hariharan Kurathallvar Sriram",
-    "Software Engineer",
+    "Platform Engineer",
     "UKRI STFC",
-    "Next.js",
-    "React",
-    "TypeScript",
+    "Oxfordshire",
     "Kubernetes",
-    "Baremetal",
-    "DevOps",
-    "Java",
-    "Spring Boot",
+    "Bare-Metal",
+    "Kubeadm",
+    "Longhorn",
+    "ArgoCD",
+    "GitHub Actions ARC",
+    "Cilium",
+    "eBPF",
+    "LGTM Stack",
+    "OpenTelemetry",
+    "HashiCorp Vault",
+    "Kubestronaut",
   ],
   authors: [{ name: "Hariharan Kurathallvar Sriram" }],
   openGraph: {
-    title: "Hariharan Sriram | Software Engineer",
+    title: "Hariharan Kurathallvar Sriram | Platform Engineer",
     description:
-      "Mid-Level Software Engineer @ UKRI STFC (ISIS) — Full-Stack Web Development & Baremetal Kubernetes Platform Engineering.",
+      "4+ Years @ UKRI STFC (ISIS) · Kubestronaut (CKA/CKAD/CKS/KCSA/KCNA) · Bare-Metal Kubernetes, ArgoCD, Cilium, LGTM & HashiCorp Vault.",
     url: "https://hari.engineer",
-    siteName: "Hariharan Sriram Portfolio",
+    siteName: "Hariharan Kurathallvar Sriram",
     locale: "en_GB",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hariharan Kurathallvar Sriram | Platform Engineer",
+    description:
+      "4+ Years @ UKRI STFC (ISIS) · Kubestronaut · Bare-Metal Kubernetes, ArgoCD, Cilium, LGTM & Vault.",
   },
 };
 
@@ -69,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${geist.variable} ${geistMono.variable}`}
     >
       <body>
         <ThemeRegistry>{children}</ThemeRegistry>

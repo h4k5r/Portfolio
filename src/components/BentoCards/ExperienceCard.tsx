@@ -1,282 +1,230 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  Card,
-  CardContent,
-  Typography,
-  Box,
-  Chip,
-  Divider,
-  Tabs,
-  Tab,
-} from "@mui/material";
-import WorkIcon from "@mui/icons-material/Work";
+import React from "react";
+import { Typography, Box, Chip } from "@mui/material";
 import { portfolioData } from "@/data/portfolioData";
 
 export const ExperienceCard: React.FC = () => {
-  const [selectedIdx, setSelectedIdx] = useState(0);
   const expList = portfolioData.experience;
-  const currentExp = expList[selectedIdx];
 
   return (
-    <Card
-      id="experience"
-      sx={{
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        p: 0,
-        border: "1px solid rgba(240, 243, 246, 0.08)",
-      }}
-    >
+    <Box>
+      {/* Section Header */}
       <Box
         sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          px: { xs: 2, md: 2.5 },
-          py: 1,
-          borderBottom: "1px solid rgba(240, 243, 246, 0.06)",
-          background: "rgba(13, 17, 23, 0.4)",
-          fontFamily: "var(--font-jetbrains-mono), monospace",
-          fontSize: "0.72rem",
-          color: "#8B949E",
+          px: { xs: 2, sm: 3, md: 4 },
+          py: { xs: 3, md: 4 },
+          borderBottom: "1px solid #22262C",
         }}
       >
-        <span>// [03. CAREER RUNTIME LOG]</span>
-        <span style={{ color: "#3FB950" }}>PRODUCTION DEPLOYED</span>
+        <Typography
+          variant="overline"
+          sx={{ display: "block", color: "#4C8DFF", mb: 1 }}
+        >
+          Career history
+        </Typography>
+        <Typography
+          id="experience-heading"
+          variant="h2"
+          sx={{
+            fontFamily: "var(--font-geist), sans-serif",
+            fontSize: { xs: "1.5rem", sm: "1.875rem", md: "2rem" },
+            fontWeight: 500,
+            color: "#F2F4F7",
+            letterSpacing: "-0.02em",
+            lineHeight: 1.15,
+          }}
+        >
+          Professional experience
+        </Typography>
       </Box>
 
-      <CardContent sx={{ p: { xs: 2, md: 2.5 }, flexGrow: 1 }}>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            mb: 2,
-          }}
-        >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <WorkIcon sx={{ color: "#D29922" }} fontSize="small" />
-            <Typography
-              variant="h6"
-              className="font-display"
+      {/* Always-Visible Vertical Timeline */}
+      <Box sx={{ display: "flex", flexDirection: "column" }}>
+        {expList.map((roleItem, roleIdx) => (
+          <Box
+            key={roleItem.id}
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                md: "minmax(0, 304px) minmax(0, 1fr)",
+              },
+              alignItems: "stretch",
+              borderBottom:
+                roleIdx < expList.length - 1 ? "1px solid #22262C" : "none",
+            }}
+          >
+            {/* Role Metadata Rail */}
+            <Box
               sx={{
-                fontSize: "0.85rem",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                color: "#D29922",
+                px: { xs: 2, sm: 3 },
+                py: { xs: 3, md: 4 },
+                bgcolor: roleItem.isCurrent ? "#101215" : "#0E1013",
+                borderRight: { md: "1px solid #22262C" },
+                borderBottom: { xs: "1px solid #22262C", md: "none" },
+                display: "flex",
+                flexDirection: "column",
+                gap: 1,
               }}
             >
-              Professional Experience
-            </Typography>
-          </Box>
-        </Box>
-
-        {/* Role Selector Tabs with Scroll Arrows */}
-        <Box sx={{ borderBottom: 1, borderColor: "rgba(240, 243, 246, 0.08)", mb: 2.5 }}>
-          <Tabs
-            value={selectedIdx}
-            onChange={(e, newVal) => setSelectedIdx(newVal)}
-            variant="scrollable"
-            scrollButtons="auto"
-            allowScrollButtonsMobile={true}
-            textColor="primary"
-            indicatorColor="primary"
-            sx={{
-              minHeight: 44,
-              "& .MuiTabScrollButton-root": {
-                color: "#D29922",
-                opacity: 0.95,
-                transition: "all 0.2s ease",
-                "&:hover": {
-                  backgroundColor: "rgba(210, 153, 34, 0.15)",
-                  color: "#F0F3F6",
-                },
-                "&.Mui-disabled": {
-                  opacity: 0.25,
-                },
-              },
-              "& .MuiTab-root": {
-                minHeight: 44,
-                py: 1,
-                px: { xs: 1.5, sm: 2 },
-                fontSize: { xs: "0.74rem", sm: "0.78rem" },
-                fontWeight: 700,
-                color: "#8B949E",
-                fontFamily: "var(--font-jetbrains-mono), monospace",
-                transition: "all 0.2s ease",
-                "&.Mui-selected": {
-                  color: "#D29922",
-                },
-                "&:hover": {
-                  color: "#F0F3F6",
-                },
-              },
-            }}
-          >
-            {expList.map((item, idx) => (
-              <Tab
-                key={item.id}
-                label={`${item.role} @ ${item.company.split(" ")[0]}`}
-              />
-            ))}
-          </Tabs>
-        </Box>
-
-        {/* Role Detail View */}
-        <Box
-          sx={{
-            p: { xs: 1.5, sm: 2.2 },
-            borderRadius: 2,
-            bgcolor: "rgba(13, 17, 23, 0.65)",
-            border: "1px solid rgba(240, 243, 246, 0.06)",
-          }}
-        >
-          <Box
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "baseline",
-              gap: 1,
-              mb: 0.5,
-            }}
-          >
-            <Typography
-              variant="h4"
-              className="font-display"
-              sx={{
-                fontSize: { xs: "1.05rem", sm: "1.15rem" },
-                fontWeight: 700,
-                color: "#F0F3F6",
-              }}
-            >
-              {currentExp.role}
-            </Typography>
-            <Chip
-              label={currentExp.period}
-              size="small"
-              sx={{
-                bgcolor: "rgba(63, 185, 80, 0.1)",
-                borderColor: "rgba(63, 185, 80, 0.3)",
-                color: "#3FB950",
-                fontWeight: 600,
-                fontSize: "0.72rem",
-              }}
-            />
-          </Box>
-
-          <Typography
-            variant="subtitle2"
-            sx={{
-              color: "#D29922",
-              fontWeight: 600,
-              fontSize: "0.88rem",
-              mb: 2,
-              fontFamily: "var(--font-jetbrains-mono), monospace",
-            }}
-          >
-            {currentExp.company} — {currentExp.location}
-          </Typography>
-
-          <Divider sx={{ mb: 2, borderColor: "rgba(240, 243, 246, 0.08)" }} />
-
-          <Box
-            component="ul"
-            sx={{
-              pl: 2.5,
-              mb: 2.5,
-              display: "flex",
-              flexDirection: "column",
-              gap: 1.5,
-            }}
-          >
-            {currentExp.description.map((point, idx) => {
-              const keywordMap: Record<string, string> = {
-                "Designed and deployed a production single-zone baremetal": "Baremetal K8s & Longhorn:",
-                "Implemented ArgoCD for GitOps": "GitOps & LGTM Stack:",
-                "Led workshops and authored": "K8s Infra Enablement:",
-                "Architected an experimental 3-zone": "3-Zone HA Failover:",
-                "Refactored a chaotic single-file Node.js": "Layered-Module Architecture:",
-                "Designed normalized SQL tables": "SQL DDL & Zod APIs:",
-                "Led the frontend rewrite": "Next.js Core Frontend:",
-                "Selected for a 2-month external industrial placement": "mishmash.io STFC Placement:",
-                "Researched, built, and demonstrated a Proof of Concept": "OTel Trace Collector PoC:",
-                "Demonstrated end-to-end telemetry": "End-to-End Telemetry:",
-                "Developed a modern Java 17 REST API": "Java 17 REST & SOAP APIs:",
-                "Authored comprehensive REST API integration": "REST Assured & CAPI:",
-                "Upgraded legacy Visits backend": "Java 8 to 17 Upgrade:",
-                "Built a Spring Boot starter": "Spring Boot Alerting MS:",
-                "Initiated modern frontend replacement": "Next.js Auth Middleware:",
-              };
-
-              let prefix = "";
-              for (const [key, val] of Object.entries(keywordMap)) {
-                if (point.startsWith(key)) {
-                  prefix = val;
-                  break;
-                }
-              }
-
-              return (
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  gap: 1.5,
+                }}
+              >
                 <Typography
-                  key={idx}
-                  component="li"
-                  variant="body2"
+                  className="tabular-nums"
                   sx={{
-                    color: "#8B949E",
-                    fontSize: "0.9rem",
-                    lineHeight: 1.65,
-                    fontFamily: "var(--font-jakarta), sans-serif",
+                    fontFamily: "var(--font-geist-mono), monospace",
+                    fontSize: "0.75rem",
+                    fontWeight: 500,
+                    color: roleItem.isCurrent ? "#34B27B" : "#8E95A0",
                   }}
                 >
-                  {prefix && (
+                  {roleItem.period}
+                </Typography>
+                {roleItem.concurrent && (
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 0.75,
+                      fontFamily: "var(--font-geist-mono), monospace",
+                      fontSize: "0.75rem",
+                      color: "#8E95A0",
+                    }}
+                  >
                     <Box
                       component="span"
-                      sx={{
-                        color: "#F0F3F6",
-                        fontWeight: 700,
-                        mr: 1,
-                        fontFamily: "var(--font-jetbrains-mono), monospace",
-                        fontSize: "0.82rem",
-                        background: "rgba(210, 153, 34, 0.12)",
-                        px: 0.8,
-                        py: 0.25,
-                        borderRadius: 1,
-                        border: "1px solid rgba(210, 153, 34, 0.28)",
-                        display: "inline-block",
-                        mb: 0.3,
-                      }}
-                    >
-                      {prefix}
-                    </Box>
-                  )}{" "}
-                  {point}
-                </Typography>
-              );
-            })}
-          </Box>
+                      aria-hidden="true"
+                      sx={{ width: 6, height: 6, bgcolor: "#4C8DFF" }}
+                    />
+                    <span>Concurrent</span>
+                  </Box>
+                )}
+              </Box>
 
-          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8 }}>
-            {currentExp.technologies.map((tech, idx) => (
-              <Chip
-                key={idx}
-                label={tech}
-                size="small"
+              <Typography
+                variant="h3"
                 sx={{
-                  bgcolor: "rgba(240, 243, 246, 0.04)",
-                  color: "#F0F3F6",
-                  fontSize: "0.72rem",
-                  border: "1px solid rgba(240, 243, 246, 0.08)",
+                  fontFamily: "var(--font-geist), sans-serif",
+                  fontSize: "1.125rem",
+                  fontWeight: 500,
+                  color: "#F2F4F7",
+                  lineHeight: 1.3,
                 }}
-              />
-            ))}
+              >
+                {roleItem.role}
+              </Typography>
+
+              {roleItem.payrollTitle && (
+                <Typography
+                  sx={{
+                    fontFamily: "var(--font-geist-mono), monospace",
+                    fontSize: "0.75rem",
+                    color: "#8E95A0",
+                  }}
+                >
+                  Official payroll title: {roleItem.payrollTitle}
+                </Typography>
+              )}
+
+              <Typography
+                sx={{
+                  color: "#4C8DFF",
+                  fontWeight: 400,
+                  fontSize: "0.875rem",
+                  lineHeight: 1.45,
+                }}
+              >
+                {roleItem.company}
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontFamily: "var(--font-geist-mono), monospace",
+                  fontSize: "0.75rem",
+                  color: "#8E95A0",
+                }}
+              >
+                {roleItem.location} · {roleItem.type}
+              </Typography>
+
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, pt: 2 }}>
+                {roleItem.technologies.map((tech) => (
+                  <Chip
+                    key={tech}
+                    label={tech}
+                    size="small"
+                    sx={{
+                      bgcolor: "#0A0B0D",
+                      color: "#C8CDD5",
+                      border: "1px solid #22262C",
+                      borderRadius: 0,
+                    }}
+                  />
+                ))}
+              </Box>
+            </Box>
+
+            {/* Role Accomplishments */}
+            <Box
+              component="ul"
+              sx={{
+                listStyle: "none",
+                px: { xs: 2, sm: 3, md: 4 },
+                py: { xs: 3, md: 4 },
+                m: 0,
+                display: "flex",
+                flexDirection: "column",
+                gap: 2.5,
+                bgcolor: "#0A0B0D",
+              }}
+            >
+              {roleItem.description.map((bullet) => (
+                <Box
+                  key={bullet.label}
+                  component="li"
+                  sx={{
+                    pl: 2,
+                    borderLeft: roleItem.isCurrent
+                      ? "2px solid #4C8DFF"
+                      : "2px solid #343A44",
+                    maxWidth: "70ch",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      color: "#F2F4F7",
+                      fontWeight: 500,
+                      fontFamily: "var(--font-geist-mono), monospace",
+                      fontSize: "0.8125rem",
+                      mb: 0.5,
+                    }}
+                  >
+                    {bullet.label}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: "#C8CDD5",
+                      fontSize: "0.9375rem",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {bullet.text}
+                  </Typography>
+                </Box>
+              ))}
+            </Box>
           </Box>
-        </Box>
-      </CardContent>
-    </Card>
+        ))}
+      </Box>
+    </Box>
   );
 };

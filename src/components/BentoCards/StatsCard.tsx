@@ -1,132 +1,89 @@
 "use client";
 
 import React from "react";
-import { Card, CardContent, Typography, Box } from "@mui/material";
+import { Typography, Box } from "@mui/material";
 import { portfolioData } from "@/data/portfolioData";
-import EqualizerIcon from "@mui/icons-material/Equalizer";
 
 export const StatsCard: React.FC = () => {
   const displayStats = portfolioData.personal.stats;
 
   return (
-    <Card
+    <Box
       sx={{
-        height: "100%",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "flex-start",
-        p: 0,
-        border: "1px solid rgba(240, 243, 246, 0.08)",
+        bgcolor: "#101215",
+        borderLeft: { md: "1px solid #22262C" },
+        borderTop: { xs: "1px solid #22262C", md: "none" },
       }}
     >
       <Box
         sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          px: { xs: 2, md: 2.5 },
-          py: 1,
-          borderBottom: "1px solid rgba(240, 243, 246, 0.06)",
-          background: "rgba(13, 17, 23, 0.4)",
-          fontFamily: "var(--font-jetbrains-mono), monospace",
-          fontSize: "0.72rem",
-          color: "#8B949E",
+          px: { xs: 2, sm: 3 },
+          py: 2,
+          borderBottom: "1px solid #22262C",
         }}
       >
-        <span>// [01. METRICS]</span>
-        <span style={{ color: "#3FB950" }}>● LIVE TELEMETRY</span>
+        <Typography
+          sx={{
+            fontFamily: "var(--font-geist-mono), monospace",
+            fontSize: "0.75rem",
+            fontWeight: 400,
+            color: "#8E95A0",
+          }}
+        >
+          Platform snapshot
+        </Typography>
       </Box>
 
-      <CardContent
+      <Box
         sx={{
-          p: { xs: 2, md: 3 },
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
           flexGrow: 1,
         }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            mb: 3,
-            color: "#D29922",
-          }}
-        >
-          <EqualizerIcon fontSize="small" />
-          <Typography
-            variant="h6"
-            className="font-display"
+        {displayStats.map((stat, idx) => (
+          <Box
+            key={stat.value}
             sx={{
-              fontSize: "0.85rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
-              color: "#D29922",
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              px: { xs: 2, sm: 3 },
+              py: { xs: 2, md: 3 },
+              borderBottom:
+                idx < displayStats.length - 1 ? "1px solid #22262C" : "none",
             }}
           >
-            Engineering Impact
-          </Typography>
-        </Box>
-
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
-            gap: { xs: 1.5, sm: 2.5 },
-          }}
-        >
-          {displayStats.map((stat, idx) => (
-            <Box
-              key={idx}
+            <Typography
+              className="tabular-nums"
               sx={{
-                p: { xs: 1.75, sm: 2.25 },
-                borderRadius: 2,
-                backgroundColor: "rgba(13, 17, 23, 0.75)",
-                border: "1px solid rgba(240, 243, 246, 0.1)",
-                transition: "all 0.2s ease",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                "&:hover": {
-                  borderColor: "rgba(210, 153, 34, 0.5)",
-                  backgroundColor: "rgba(210, 153, 34, 0.1)",
-                },
+                fontFamily: "var(--font-geist-mono), monospace",
+                fontSize: { xs: "1.25rem", sm: "1.5rem" },
+                fontWeight: 500,
+                letterSpacing: "-0.01em",
+                color: stat.highlight ? "#4C8DFF" : "#F2F4F7",
+                lineHeight: 1.2,
+                mb: 0.5,
               }}
             >
-              <Typography
-                variant="h4"
-                sx={{
-                  fontFamily: "var(--font-jetbrains-mono), monospace",
-                  fontSize: { xs: "1.05rem", sm: "1.15rem", md: "1.22rem" },
-                  fontWeight: 800,
-                  letterSpacing: "-0.02em",
-                  color: stat.highlight ? "#D29922" : "#F0F3F6",
-                  mb: 0.75,
-                  lineHeight: 1.25,
-                  wordBreak: "normal",
-                }}
-              >
-                {stat.value}
-              </Typography>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontSize: { xs: "0.82rem", sm: "0.85rem" },
-                  color: "#C9D1D9",
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  fontFamily: "var(--font-jakarta), sans-serif",
-                }}
-              >
-                {stat.label}
-              </Typography>
-            </Box>
-          ))}
-        </Box>
-      </CardContent>
-    </Card>
+              {stat.value}
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{
+                fontSize: "0.875rem",
+                color: "#8E95A0",
+                lineHeight: 1.4,
+              }}
+            >
+              {stat.label}
+            </Typography>
+          </Box>
+        ))}
+      </Box>
+    </Box>
   );
 };

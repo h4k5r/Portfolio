@@ -5,23 +5,33 @@ import { portfolioData } from "@/data/portfolioData";
 
 export default function Home() {
   return (
-    <main style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <main
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        backgroundColor: "#0A0B0D",
+      }}
+    >
       <Navbar />
       <BentoGrid />
       <footer
         style={{
-          textAlign: "center",
-          padding: "2.5rem 1rem 3.5rem",
-          color: "#8B949E",
-          fontSize: "0.78rem",
-          borderTop: "1px solid rgba(240, 243, 246, 0.08)",
+          width: "100%",
+          borderTop: "1px solid #22262C",
+          backgroundColor: "#0A0B0D",
+          color: "#8E95A0",
+          fontSize: "0.75rem",
+          fontFamily: "var(--font-geist-mono), monospace",
           marginTop: "auto",
-          fontFamily: "var(--font-jetbrains-mono), monospace",
         }}
       >
-        <p style={{ margin: 0, fontWeight: 500 }}>
-          // © {new Date().getFullYear()} {portfolioData.personal.name} — SYS.BUILD: Next.js 16 • TypeScript • Material UI 6 • Telemetry Bento Grid
-        </p>
+        <div className="footer-frame">
+          <span>
+            © {new Date().getFullYear()} {portfolioData.personal.fullName}
+          </span>
+          <span>Platform Engineering · Resilient Systems</span>
+        </div>
       </footer>
     </main>
   );
