@@ -3,6 +3,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import { HeroCard } from "@/components/BentoCards/HeroCard";
+import { HeroClusterPanel } from "@/components/HeroCluster3D/HeroClusterPanel";
 import { StatsCard } from "@/components/BentoCards/StatsCard";
 import { PlatformTopology } from "@/components/PlatformTopology/PlatformTopology";
 import { ExperienceCard } from "@/components/BentoCards/ExperienceCard";
@@ -28,20 +29,22 @@ const BAND_SX = {
 export const BentoGrid: React.FC = () => {
   return (
     <Box id="top" sx={{ width: "100%" }}>
-      {/* Band 1: Hero Thesis + Platform Snapshot */}
+      {/* Band 1: Split Hero (Text + 3D 5-Cluster Preview) + Horizontal Snapshot Strip */}
       <Box component="section" aria-label="Introduction" sx={BAND_SX}>
-        <Box
-          sx={{
-            ...FRAME_SX,
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              md: "minmax(0, 8fr) minmax(0, 4fr)",
-            },
-            alignItems: "stretch",
-          }}
-        >
-          <HeroCard />
+        <Box sx={FRAME_SX}>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                md: "minmax(0, 7fr) minmax(0, 5fr)",
+              },
+              alignItems: "stretch",
+            }}
+          >
+            <HeroCard />
+            <HeroClusterPanel />
+          </Box>
           <StatsCard />
         </Box>
       </Box>
