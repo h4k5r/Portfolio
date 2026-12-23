@@ -26,8 +26,8 @@ const CLUSTERS: Array<{
     id: "infra",
     label: "infra",
     role: "Dedicated infrastructure cluster",
-    pos: [0, 0.28, -1.75],
-    size: [2.25, 0.56, 1.3],
+    pos: [0, 0.28, -1.95],
+    size: [2.25, 0.56, 1.2],
     layers: 3,
     baseColor: 0x16191d,
     edgeColor: 0x4c8dff,
@@ -37,9 +37,9 @@ const CLUSTERS: Array<{
   {
     id: "prod-main",
     label: "prod-main",
-    role: "Production workload · primary",
-    pos: [-1.7, 0, 0.72],
-    size: [1.55, 0.44, 1.2],
+    role: "Production workload · active",
+    pos: [-2.45, 0.04, 0.45],
+    size: [1.32, 0.44, 1.05],
     layers: 2,
     baseColor: 0x121519,
     edgeColor: 0x34b27b,
@@ -49,21 +49,45 @@ const CLUSTERS: Array<{
   {
     id: "prod-backup",
     label: "prod-backup",
-    role: "Production workload · backup",
-    pos: [-0.25, -0.06, 1.95],
-    size: [1.35, 0.36, 1.05],
+    role: "Production workload · failover standby",
+    pos: [-0.88, -0.02, 0.45],
+    size: [1.24, 0.36, 1.0],
     layers: 2,
     baseColor: 0x111418,
     edgeColor: 0x2b6e52,
+    topAccent: 0x2b6e52,
+    accentHex: "#34B27B",
+  },
+  {
+    id: "prod-proxy",
+    label: "prod-proxy",
+    role: "Production reverse proxy · routes to main or backup",
+    pos: [-1.66, -0.02, 1.98],
+    size: [1.22, 0.24, 0.56],
+    layers: 1,
+    baseColor: 0x111514,
+    edgeColor: 0x34b27b,
     topAccent: 0x34b27b,
     accentHex: "#34B27B",
   },
   {
+    id: "dev-backup",
+    label: "dev-backup",
+    role: "Development workload · failover standby",
+    pos: [0.88, -0.04, 0.45],
+    size: [1.2, 0.34, 0.98],
+    layers: 1,
+    baseColor: 0x101215,
+    edgeColor: 0x343a44,
+    topAccent: 0x49515e,
+    accentHex: "#8E95A0",
+  },
+  {
     id: "dev-main",
     label: "dev-main",
-    role: "Development workload · primary",
-    pos: [1.62, -0.02, 0.58],
-    size: [1.4, 0.38, 1.08],
+    role: "Development workload · active",
+    pos: [2.45, 0.02, 0.45],
+    size: [1.3, 0.4, 1.02],
     layers: 2,
     baseColor: 0x121519,
     edgeColor: 0x49515e,
@@ -71,15 +95,15 @@ const CLUSTERS: Array<{
     accentHex: "#8E95A0",
   },
   {
-    id: "dev-backup",
-    label: "dev-backup",
-    role: "Development workload · backup",
-    pos: [1.7, -0.08, 1.88],
-    size: [1.22, 0.32, 0.94],
+    id: "dev-proxy",
+    label: "dev-proxy",
+    role: "Development reverse proxy · routes to main or backup",
+    pos: [1.66, -0.02, 1.98],
+    size: [1.22, 0.24, 0.56],
     layers: 1,
-    baseColor: 0x101215,
-    edgeColor: 0x343a44,
-    topAccent: 0x626a77,
+    baseColor: 0x121519,
+    edgeColor: 0x6e7785,
+    topAccent: 0x8e95a0,
     accentHex: "#8E95A0",
   },
 ];
@@ -91,29 +115,39 @@ const LINKS: Array<{
   pulseCount: number;
   speed: number;
   bidirectional?: boolean;
+  dashed?: boolean;
 }> = [
-  { from: "infra", to: "prod-main", color: 0x4c8dff, pulseCount: 1, speed: 0.24, bidirectional: true },
-  { from: "infra", to: "prod-backup", color: 0x2e5fb8, pulseCount: 1, speed: 0.18 },
-  { from: "infra", to: "dev-main", color: 0x4c8dff, pulseCount: 1, speed: 0.21 },
-  { from: "infra", to: "dev-backup", color: 0x343a44, pulseCount: 1, speed: 0.16 },
-  { from: "prod-main", to: "prod-backup", color: 0x34b27b, pulseCount: 1, speed: 0.14 },
-  { from: "dev-main", to: "dev-backup", color: 0x49515e, pulseCount: 0, speed: 0 },
+  { from: "infra", to: "prod-main", color: 0x2e5fb8, pulseCount: 1, speed: 0.2 },
+  { from: "infra", to: "prod-backup", color: 0x223859, pulseCount: 0, speed: 0 },
+  { from: "infra", to: "dev-backup", color: 0x22262c, pulseCount: 0, speed: 0 },
+  { from: "infra", to: "dev-main", color: 0x2e5fb8, pulseCount: 1, speed: 0.18 },
+  { from: "prod-proxy", to: "prod-main", color: 0x34b27b, pulseCount: 1, speed: 0.26, bidirectional: true },
+  { from: "prod-proxy", to: "prod-backup", color: 0x2b6e52, pulseCount: 0, speed: 0, dashed: true },
+  { from: "dev-proxy", to: "dev-main", color: 0x8e95a0, pulseCount: 1, speed: 0.22 },
+  { from: "dev-proxy", to: "dev-backup", color: 0x343a44, pulseCount: 0, speed: 0, dashed: true },
 ];
 
 interface HeroCluster3DProps {
   onHoverChange?: (cluster: HeroClusterInfo | null) => void;
+  onSelectCluster?: (clusterId: string) => void;
 }
 
 export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
   onHoverChange,
+  onSelectCluster,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const onHoverRef = useRef(onHoverChange);
+  const onSelectRef = useRef(onSelectCluster);
   const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
     onHoverRef.current = onHoverChange;
   }, [onHoverChange]);
+
+  useEffect(() => {
+    onSelectRef.current = onSelectCluster;
+  }, [onSelectCluster]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -139,7 +173,7 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
 
     const width = Math.max(container.clientWidth, 1);
     const height = Math.max(container.clientHeight, 1);
-    const frustumSize = 6.2;
+    const frustumSize = 6.6;
     const aspect = width / height;
 
     const camera = new THREE.OrthographicCamera(
@@ -150,8 +184,8 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
       0.1,
       50
     );
-    camera.position.set(6.8, 5.9, 7.6);
-    camera.lookAt(0, 0.05, 0.25);
+    camera.position.set(7.4, 6.2, 8.8);
+    camera.lookAt(0, 0.02, -0.05);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
@@ -188,13 +222,13 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
     };
 
     // Crisp hairline base schematic frame underneath all clusters
-    const baseFrameGeo = trackGeo(new THREE.BoxGeometry(6.1, 0.04, 5.6));
+    const baseFrameGeo = trackGeo(new THREE.BoxGeometry(7.2, 0.04, 5.8));
     const baseEdgesGeo = trackGeo(new THREE.EdgesGeometry(baseFrameGeo));
     const baseEdgesMat = trackMat(
       new THREE.LineBasicMaterial({ color: 0x22262c, transparent: true, opacity: 0.9 })
     );
     const baseEdges = new THREE.LineSegments(baseEdgesGeo, baseEdgesMat);
-    baseEdges.position.set(0, -0.44, 0.12);
+    baseEdges.position.set(0, -0.44, -0.15);
     root.add(baseEdges);
 
     // Subtle cross-axis hairlines on base plane
@@ -203,15 +237,15 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
     );
     const hLineGeo = trackGeo(
       new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(-3.05, -0.42, -0.42),
-        new THREE.Vector3(3.05, -0.42, -0.42),
+        new THREE.Vector3(-3.6, -0.42, -0.75),
+        new THREE.Vector3(3.6, -0.42, -0.75),
       ])
     );
     root.add(new THREE.Line(hLineGeo, crossMat));
     const vLineGeo = trackGeo(
       new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(0.75, -0.42, -2.68),
-        new THREE.Vector3(0.75, -0.42, 2.92),
+        new THREE.Vector3(0, -0.42, -3.05),
+        new THREE.Vector3(0, -0.42, 2.75),
       ])
     );
     root.add(new THREE.Line(vLineGeo, crossMat));
@@ -326,27 +360,44 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
 
       const start = new THREE.Vector3(a.pos.x, -0.35, a.pos.z);
       const end = new THREE.Vector3(b.pos.x, -0.35, b.pos.z);
+      const isCollinearX = Math.abs(start.x - end.x) < 0.01;
       const midZ = (start.z + end.z) * 0.5;
-      const p1 = new THREE.Vector3(start.x, -0.35, midZ);
-      const p2 = new THREE.Vector3(end.x, -0.35, midZ);
+      const points = isCollinearX
+        ? [start, end]
+        : [
+            start,
+            new THREE.Vector3(start.x, -0.35, midZ),
+            new THREE.Vector3(end.x, -0.35, midZ),
+            end,
+          ];
 
-      const lineGeo = trackGeo(
-        new THREE.BufferGeometry().setFromPoints([start, p1, p2, end])
-      );
-      const lineMat = trackMat(
-        new THREE.LineBasicMaterial({
-          color: link.color,
-          transparent: true,
-          opacity: 0.58,
-        })
-      );
-      root.add(new THREE.Line(lineGeo, lineMat));
+      const lineGeo = trackGeo(new THREE.BufferGeometry().setFromPoints(points));
+      const lineMat = link.dashed
+        ? trackMat(
+            new THREE.LineDashedMaterial({
+              color: link.color,
+              dashSize: 0.16,
+              gapSize: 0.14,
+              transparent: true,
+              opacity: 0.6,
+            })
+          )
+        : trackMat(
+            new THREE.LineBasicMaterial({
+              color: link.color,
+              transparent: true,
+              opacity: 0.68,
+            })
+          );
+      const line = new THREE.Line(lineGeo, lineMat);
+      if (link.dashed) line.computeLineDistances();
+      root.add(line);
 
       if (link.pulseCount > 0 && !prefersReducedMotion) {
         const path = new THREE.CurvePath<THREE.Vector3>();
-        path.add(new THREE.LineCurve3(start, p1));
-        path.add(new THREE.LineCurve3(p1, p2));
-        path.add(new THREE.LineCurve3(p2, end));
+        for (let i = 0; i < points.length - 1; i++) {
+          path.add(new THREE.LineCurve3(points[i], points[i + 1]));
+        }
 
         const pMat = trackMat(
           new THREE.MeshBasicMaterial({
@@ -411,8 +462,24 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
       }
     };
 
+    const handleClick = (e: MouseEvent) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const ptr = new THREE.Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      raycaster.setFromCamera(ptr, camera);
+      const hits = raycaster.intersectObjects(hitMeshes, false);
+      if (hits.length > 0) {
+        const id = hits[0].object.userData.clusterId as string | undefined;
+        if (id) onSelectRef.current?.(id);
+      }
+    };
+
     renderer.domElement.addEventListener("pointermove", handlePointerMove);
     renderer.domElement.addEventListener("pointerleave", handlePointerLeave);
+    renderer.domElement.addEventListener("click", handleClick);
 
     // Responsive sizing
     const resizeObserver = new ResizeObserver((entries) => {
@@ -471,9 +538,11 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
             const cur = clusterVisuals.get(hoveredId);
             if (cur) {
               cur.edgeMat.color.setHex(0x6ba3ff);
+              renderer.domElement.style.cursor = "pointer";
               onHoverRef.current?.(cur.info);
             }
           } else {
+            renderer.domElement.style.cursor = "default";
             onHoverRef.current?.(null);
           }
         }
@@ -514,6 +583,7 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
       intersectionObserver.disconnect();
       renderer.domElement.removeEventListener("pointermove", handlePointerMove);
       renderer.domElement.removeEventListener("pointerleave", handlePointerLeave);
+      renderer.domElement.removeEventListener("click", handleClick);
       for (const g of geometries) g.dispose();
       for (const m of materials) m.dispose();
       renderer.dispose();
@@ -548,7 +618,7 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
     <div
       ref={containerRef}
       style={{ width: "100%", height: "100%", position: "relative" }}
-      aria-label="Isometric 3D diagram of the 5 Kubernetes clusters: infra, prod-main, prod-backup, dev-main, and dev-backup"
+      aria-label="Isometric 3D diagram of the 5 Kubernetes clusters and environment reverse proxies: infra, prod-main, prod-proxy, prod-backup, dev-main, dev-proxy, and dev-backup"
       role="img"
     />
   );

@@ -1,13 +1,27 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
 import { Typography, Box, Chip } from "@mui/material";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import {
   portfolioData,
   ProjectItem,
   PLATFORM_PROJECT_IDS,
   WORKLOAD_PROJECT_IDS,
 } from "@/data/portfolioData";
+import type { ClusterTopologySpec } from "@/data/clusterTopologies";
+
+const ClusterThumbnail3D = dynamic(
+  () =>
+    import("@/components/ClusterExplorer3D/ClusterThumbnail3D").then(
+      (mod) => mod.ClusterThumbnail3D
+    ),
+  { ssr: false }
+);
+
+const EXPLORER_ROUTES = new Set(["baremetal-k8s", "ha-cluster-spike"]);
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -26,12 +40,13 @@ const ProjectCell: React.FC<{ proj: ProjectItem; featured?: boolean }> = ({
   featured = false,
 }) => {
   const statusMeta = STATUS_META[proj.status];
+  const has3D = EXPLORER_ROUTES.has(proj.id);
+
   return (
     <Box
       id={`system-${proj.id}`}
       sx={{
         scrollMarginTop: { xs: 68, md: 76 },
-        p: { xs: 2, sm: 3 },
         bgcolor: featured ? "#101215" : "#0A0B0D",
         borderTop:
           proj.status === "PROD" && featured
@@ -43,7 +58,6 @@ const ProjectCell: React.FC<{ proj: ProjectItem; featured?: boolean }> = ({
                 : "2px solid transparent",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
         height: "100%",
         transition: `background-color 150ms ${EASE}`,
         "&:hover": {
@@ -51,7 +65,34 @@ const ProjectCell: React.FC<{ proj: ProjectItem; featured?: boolean }> = ({
         },
       }}
     >
-      <Box>
+      {has3D && (
+        <Box
+          component={Link}
+          href={`/systems/${proj.id}`}
+          aria-label={`Open interactive 3D architecture for ${proj.title}`}
+          sx={{
+            display: "block",
+            width: "100%",
+            height: 184,
+            bgcolor: "#0A0B0D",
+            borderBottom: "1px solid #22262C",
+            cursor: "pointer",
+          }}
+        >
+          <ClusterThumbnail3D slug={proj.id as ClusterTopologySpec["slug"]} />
+        </Box>
+      )}
+
+      <Box
+        sx={{
+          p: { xs: 2, sm: 3 },
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          flexGrow: 1,
+        }}
+      >
+        <Box>
         <Box
           sx={{
             display: "flex",
@@ -158,20 +199,48 @@ const ProjectCell: React.FC<{ proj: ProjectItem; featured?: boolean }> = ({
         </Box>
       </Box>
 
-      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-        {proj.technologies.map((tech) => (
-          <Chip
-            key={tech}
-            label={tech}
-            size="small"
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+          {proj.technologies.map((tech) => (
+            <Chip
+              key={tech}
+              label={tech}
+              size="small"
+              sx={{
+                bgcolor: "#0A0B0D",
+                color: "#C8CDD5",
+                border: "1px solid #22262C",
+                borderRadius: 0,
+              }}
+            />
+          ))}
+        </Box>
+
+        {EXPLORER_ROUTES.has(proj.id) && (
+          <Box
+            component={Link}
+            href={`/systems/${proj.id}`}
             sx={{
-              bgcolor: "#0A0B0D",
-              color: "#C8CDD5",
-              border: "1px solid #22262C",
-              borderRadius: 0,
+              pt: 2,
+              borderTop: "1px solid #22262C",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              minHeight: 40,
+              fontFamily: "var(--font-geist-mono), monospace",
+              fontSize: "0.75rem",
+              color: "#4C8DFF",
+              transition: `color 150ms ${EASE}`,
+              "&:hover": {
+                color: "#6BA3FF",
+              },
             }}
-          />
-        ))}
+          >
+            <span>View 3D architecture</span>
+            <ArrowOutwardIcon sx={{ fontSize: 16 }} />
+          </Box>
+        )}
+      </Box>
       </Box>
     </Box>
   );

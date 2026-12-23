@@ -97,7 +97,7 @@ export const WORKLOAD_PROJECT_IDS = [
 
 export const portfolioData: PortfolioData = {
   personal: {
-    name: "Hariharan Kurathallvar Sriram",
+    name: "Hariharan K Sriram",
     fullName: "Hariharan Kurathallvar Sriram",
     title: "Platform Engineer | Cloud-Native Infrastructure & Distributed Systems",
     organization: "UKRI STFC (ISIS Neutron and Muon Source)",

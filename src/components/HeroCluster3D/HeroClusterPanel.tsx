@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Box, Typography } from "@mui/material";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import type { HeroClusterInfo } from "./HeroCluster3D";
 
 const HeroCluster3D = dynamic(
@@ -28,8 +31,15 @@ const HeroCluster3D = dynamic(
   }
 );
 
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
 export const HeroClusterPanel: React.FC = () => {
   const [hovered, setHovered] = useState<HeroClusterInfo | null>(null);
+  const router = useRouter();
+
+  const handleSelectCluster = (clusterId: string) => {
+    router.push(`/systems/baremetal-k8s?cluster=${encodeURIComponent(clusterId)}`);
+  };
 
   return (
     <Box
@@ -85,6 +95,12 @@ export const HeroClusterPanel: React.FC = () => {
             sx={{ width: 6, height: 6, bgcolor: "#34B27B", ml: 0.5 }}
           />
           <span>prod</span>
+          <Box
+            component="span"
+            aria-hidden="true"
+            sx={{ width: 6, height: 6, bgcolor: "#8E95A0", ml: 0.5 }}
+          />
+          <span>dev</span>
         </Box>
       </Box>
 
@@ -97,32 +113,39 @@ export const HeroClusterPanel: React.FC = () => {
           width: "100%",
         }}
       >
-        <HeroCluster3D onHoverChange={setHovered} />
+        <HeroCluster3D
+          onHoverChange={setHovered}
+          onSelectCluster={handleSelectCluster}
+        />
       </Box>
 
-      {/* Quiet Bottom Status Readout */}
+      {/* Bottom Status Readout + Direct Explorer Link */}
       <Box
         sx={{
           px: { xs: 2, sm: 3 },
-          py: 1.5,
+          height: 48,
           borderTop: "1px solid #22262C",
           display: "flex",
+          flexWrap: "nowrap",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: 1,
-          minHeight: 44,
+          gap: 2,
+          overflow: "hidden",
         }}
       >
         {hovered ? (
           <Box
+            title={`${hovered.label} — ${hovered.role}`}
             sx={{
               display: "flex",
-              flexWrap: "wrap",
+              flexWrap: "nowrap",
               alignItems: "center",
               gap: 1,
               fontFamily: "var(--font-geist-mono), monospace",
               fontSize: "0.75rem",
+              flex: 1,
               minWidth: 0,
+              overflow: "hidden",
             }}
           >
             <Box
@@ -135,10 +158,22 @@ export const HeroClusterPanel: React.FC = () => {
                 flexShrink: 0,
               }}
             />
-            <Box component="span" sx={{ color: "#F2F4F7", fontWeight: 500 }}>
+            <Box
+              component="span"
+              sx={{ color: "#F2F4F7", fontWeight: 500, flexShrink: 0 }}
+            >
               {hovered.label}
             </Box>
-            <Box component="span" sx={{ color: "#8E95A0" }}>
+            <Box
+              component="span"
+              sx={{
+                color: "#8E95A0",
+                minWidth: 0,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
               {hovered.role}
             </Box>
           </Box>
@@ -148,11 +183,38 @@ export const HeroClusterPanel: React.FC = () => {
               fontFamily: "var(--font-geist-mono), monospace",
               fontSize: "0.75rem",
               color: "#8E95A0",
+              flex: 1,
+              minWidth: 0,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
             }}
           >
-            Hover a cluster to inspect
+            Click a cluster to explore
           </Typography>
         )}
+
+        <Box
+          component={Link}
+          href="/systems/baremetal-k8s"
+          sx={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 0.5,
+            fontFamily: "var(--font-geist-mono), monospace",
+            fontSize: "0.75rem",
+            color: "#C8CDD5",
+            whiteSpace: "nowrap",
+            flexShrink: 0,
+            transition: `color 150ms ${EASE}`,
+            "&:hover": {
+              color: "#4C8DFF",
+            },
+          }}
+        >
+          <span>Open 3D explorer</span>
+          <ArrowOutwardIcon sx={{ fontSize: 16, color: "#8E95A0" }} />
+        </Box>
       </Box>
     </Box>
   );

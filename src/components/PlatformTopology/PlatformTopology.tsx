@@ -1,9 +1,12 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import { portfolioData } from "@/data/portfolioData";
+
+const EXPLORER_ROUTES = new Set(["baremetal-k8s", "ha-cluster-spike"]);
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -208,8 +211,6 @@ export const PlatformTopology: React.FC = () => {
                 {relatedProjects.map((proj) => (
                   <Box
                     key={proj.id}
-                    component="a"
-                    href={`#system-${proj.id}`}
                     sx={{
                       display: "flex",
                       alignItems: "flex-start",
@@ -229,38 +230,69 @@ export const PlatformTopology: React.FC = () => {
                       "&:last-of-type": {
                         borderBottom: "none",
                       },
-                      transition: `color 150ms ${EASE}`,
-                      "&:hover": {
-                        color: "#4C8DFF",
-                      },
                     }}
                   >
                     <Box
                       component="span"
                       sx={{ display: "inline-flex", flexDirection: "column", gap: 0.5 }}
                     >
-                      <span>{proj.title}</span>
+                      <Box
+                        component="a"
+                        href={`#system-${proj.id}`}
+                        sx={{
+                          color: "#C8CDD5",
+                          transition: `color 150ms ${EASE}`,
+                          "&:hover": { color: "#4C8DFF" },
+                        }}
+                      >
+                        {proj.title}
+                      </Box>
                       <Box
                         component="span"
                         sx={{
                           display: "inline-flex",
+                          flexWrap: "wrap",
                           alignItems: "center",
-                          gap: 0.75,
+                          gap: 1,
                           fontSize: "0.75rem",
                           color: "#8E95A0",
                         }}
                       >
                         <Box
                           component="span"
-                          aria-hidden="true"
-                          sx={{
-                            width: 6,
-                            height: 6,
-                            bgcolor: STATUS_DOT[proj.status] ?? "#8E95A0",
-                            flexShrink: 0,
-                          }}
-                        />
-                        <span>{proj.status === "PROD" ? "Production" : proj.status === "R&D SPIKE" ? "R&D spike" : "PoC"}</span>
+                          sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}
+                        >
+                          <Box
+                            component="span"
+                            aria-hidden="true"
+                            sx={{
+                              width: 6,
+                              height: 6,
+                              bgcolor: STATUS_DOT[proj.status] ?? "#8E95A0",
+                              flexShrink: 0,
+                            }}
+                          />
+                          <span>
+                            {proj.status === "PROD"
+                              ? "Production"
+                              : proj.status === "R&D SPIKE"
+                                ? "R&D spike"
+                                : "PoC"}
+                          </span>
+                        </Box>
+                        {EXPLORER_ROUTES.has(proj.id) && (
+                          <Box
+                            component={Link}
+                            href={`/systems/${proj.id}`}
+                            sx={{
+                              color: "#4C8DFF",
+                              transition: `color 150ms ${EASE}`,
+                              "&:hover": { color: "#6BA3FF" },
+                            }}
+                          >
+                            3D view
+                          </Box>
+                        )}
                       </Box>
                     </Box>
                     <ArrowOutwardIcon
