@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hari.engineer
 
-## Getting Started
+The portfolio of Hariharan Kurathallvar Sriram, Platform Engineer. Live at [hari.engineer](https://hari.engineer).
 
-First, run the development server:
+The main feature is an interactive 3D view of the Kubernetes platforms described on the site. You can inspect each cluster, take it offline, and watch traffic fail over or return a 503.
+
+| Page | What it shows |
+|---|---|
+| `/` | Experience, projects, infrastructure stack and certifications |
+| `/systems/self-managed-k8s` | The 5-cluster production and development platform. Main and infra clusters run Kubeadm; backups run single-node MicroK8s so they are easier to operate in a crisis. |
+| `/systems/ha-cluster-evaluation` | A 3-cluster high-availability evaluation across OpenStack, Proxmox and Hyper-V |
+
+The failover demo is a simulation in the browser. It is not connected to any real cluster.
+
+## Run it locally
+
+You need Node.js 20.9 or later.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run lint` | Checks the code with ESLint |
+| `npm run build` | Type checks and builds for production |
+| `npm start` | Serves the production build |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Built with
 
-## Learn More
+Next.js 16 (App Router), React 19, TypeScript, Three.js and MUI.
 
-To learn more about Next.js, take a look at the following resources:
+## Where to change things
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| To change | Edit |
+|---|---|
+| Experience, projects, certifications and other text | `src/data/portfolioData.ts` |
+| Clusters, connections and notes in the 3D explorer | `src/data/clusterTopologies.ts` |
+| Site address and name | `src/data/site.ts` |
+| Colours and type | `src/theme/theme.ts` and `src/app/globals.css` (some components also set colours directly) |
+| Home page order | `src/components/BentoGrid/BentoGrid.tsx` |
+| 3D explorer | `src/components/ClusterExplorer3D/` |
+| Redirects from old addresses | `next.config.ts` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Updating the CV
 
-## Deploy on Vercel
+The download button serves `public/hariharan-sriram-cv.pdf`. The CV source is kept outside this repository, so replace the file by hand when the CV changes. Use the public version, which leaves out the phone number and email address.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes for contributors and coding agents
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Read `AGENTS.md` first. This version of Next.js differs from older releases, and its documentation is bundled in `node_modules/next/dist/docs/`.
