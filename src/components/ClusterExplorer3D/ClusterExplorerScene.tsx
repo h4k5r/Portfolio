@@ -315,7 +315,9 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
     controls.minZoom = 0.65;
     controls.maxZoom = 3.2;
     controls.zoomSpeed = 0.85;
-    controls.enablePan = false;
+    controls.enablePan = true;
+    controls.screenSpacePanning = false;
+    controls.panSpeed = 0.9;
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minPolarAngle = Math.PI * 0.16;
@@ -1611,6 +1613,9 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       }
     };
 
+    const panBoundX = topology.baseSize[0] * 0.55;
+    const panBoundZ = topology.baseSize[1] * 0.55;
+
     const renderFrame = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
@@ -1618,6 +1623,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       if (focusGoalRef.current.active) {
         const factor = prefersReducedMotion ? 1 : 0.08;
         camera.position.lerp(focusGoalRef.current.pos, factor);
+        controls.target.lerp(centerTargetRef.current, factor);
         if (Math.abs(camera.zoom - 1) > 0.005) {
           camera.zoom += (1 - camera.zoom) * factor;
           camera.updateProjectionMatrix();
@@ -1627,16 +1633,41 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
         }
         if (
           camera.position.distanceTo(focusGoalRef.current.pos) < 0.03 &&
+          controls.target.distanceTo(centerTargetRef.current) < 0.03 &&
           Math.abs(camera.zoom - 1) < 0.01
         ) {
           camera.zoom = 1;
           camera.updateProjectionMatrix();
+          controls.target.copy(centerTargetRef.current);
           focusGoalRef.current.active = false;
         }
       }
 
-      controls.target.copy(centerTargetRef.current);
       controls.update();
+
+      // Keep pan bounded to the scene footprint without drifting camera angle
+      const prevTx = controls.target.x;
+      const prevTy = controls.target.y;
+      const prevTz = controls.target.z;
+      controls.target.x = THREE.MathUtils.clamp(
+        controls.target.x,
+        -panBoundX,
+        panBoundX
+      );
+      controls.target.y = centerTargetRef.current.y;
+      controls.target.z = THREE.MathUtils.clamp(
+        controls.target.z,
+        centerTargetRef.current.z - panBoundZ,
+        centerTargetRef.current.z + panBoundZ
+      );
+      const dx = controls.target.x - prevTx;
+      const dy = controls.target.y - prevTy;
+      const dz = controls.target.z - prevTz;
+      if (dx !== 0 || dy !== 0 || dz !== 0) {
+        camera.position.x += dx;
+        camera.position.y += dy;
+        camera.position.z += dz;
+      }
 
       const killed = killedRef.current;
       const isMeshSpike = topology.slug === "ha-cluster-spike";

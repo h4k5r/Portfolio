@@ -1544,7 +1544,7 @@ export const ClusterExplorerView: React.FC<ClusterExplorerViewProps> = ({
               color: "#8E95A0",
             }}
           >
-            Drag to orbit · Scroll / pinch to zoom · Click any block to inspect
+            Drag to orbit · Right-drag to pan · Scroll to zoom · Click to inspect
           </Typography>
         </Box>
 
@@ -2007,25 +2007,6 @@ export const ClusterExplorerView: React.FC<ClusterExplorerViewProps> = ({
         <Box
           sx={{
             px: 2,
-            py: 1,
-            borderBottom: "1px solid #22262C",
-            bgcolor: "#0A0B0D",
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: "var(--font-geist-mono), monospace",
-              fontSize: "0.75rem",
-              color: "#8E95A0",
-            }}
-          >
-            Drag to orbit · Pinch to zoom · Tap any block
-          </Typography>
-        </Box>
-
-        <Box
-          sx={{
-            px: 2,
             py: 0.75,
             borderBottom: "1px solid #22262C",
             bgcolor: "#0A0B0D",
@@ -2042,7 +2023,7 @@ export const ClusterExplorerView: React.FC<ClusterExplorerViewProps> = ({
               color: "#8E95A0",
             }}
           >
-            Drag to orbit · Pinch to zoom · Tap any block
+            Drag to orbit · Two-finger pan/zoom · Tap to inspect
           </Typography>
           <Button
             type="button"
