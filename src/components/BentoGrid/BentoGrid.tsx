@@ -8,7 +8,6 @@ import { StatsCard } from "@/components/BentoCards/StatsCard";
 import { PlatformTopology } from "@/components/PlatformTopology/PlatformTopology";
 import { ExperienceCard } from "@/components/BentoCards/ExperienceCard";
 import { ProjectsCard } from "@/components/BentoCards/ProjectsCard";
-import { SkillsCard } from "@/components/BentoCards/SkillsCard";
 import { CertificationsCard } from "@/components/BentoCards/CertificationsCard";
 import { EducationCard } from "@/components/BentoCards/EducationCard";
 import { ContactCard } from "@/components/BentoCards/ContactCard";
@@ -85,19 +84,7 @@ export const BentoGrid: React.FC = () => {
         </Box>
       </Box>
 
-      {/* Band 5: Technical Capabilities Matrix */}
-      <Box
-        component="section"
-        id="capabilities"
-        aria-labelledby="capabilities-heading"
-        sx={BAND_SX}
-      >
-        <Box sx={FRAME_SX}>
-          <SkillsCard />
-        </Box>
-      </Box>
-
-      {/* Band 6: CNCF Certifications + Education */}
+      {/* Band 5: CNCF Certifications + Education */}
       <Box sx={BAND_SX}>
         <Box
           sx={{
@@ -115,7 +102,7 @@ export const BentoGrid: React.FC = () => {
         </Box>
       </Box>
 
-      {/* Band 7: Closing Contact Band */}
+      {/* Band 6: Closing Contact Band */}
       <Box
         component="section"
         id="contact"

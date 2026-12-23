@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import { ClusterExplorerView } from "@/components/ClusterExplorer3D/ClusterExplorerView";
 import { SITE_NAME } from "@/data/site";
 
-const title = "Bare-metal Kubernetes & GitOps platform | 3D Topology";
+const title = "Self-managed Kubernetes & GitOps platform | 3D Topology";
 const description =
   "Interactive 3D view of the 5 single-zone Kubernetes clusters (infra, prod-main, prod-backup, dev-main, dev-backup) at UKRI STFC (ISIS).";
-const path = "/systems/baremetal-k8s";
+const path = "/systems/self-managed-k8s";
 
 export const metadata: Metadata = {
   title,
@@ -29,10 +29,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BaremetalK8sPage() {
+export default function SelfManagedK8sPage() {
   return (
     <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0A0B0D" }} />}>
-      <ClusterExplorerView key="baremetal-k8s" slug="baremetal-k8s" />
+      <ClusterExplorerView key="self-managed-k8s" slug="self-managed-k8s" />
     </Suspense>
   );
 }

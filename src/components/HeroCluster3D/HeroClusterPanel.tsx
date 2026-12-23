@@ -38,7 +38,7 @@ export const HeroClusterPanel: React.FC = () => {
   const router = useRouter();
 
   const handleSelectCluster = (clusterId: string) => {
-    router.push(`/systems/baremetal-k8s?cluster=${encodeURIComponent(clusterId)}`);
+    router.push(`/systems/self-managed-k8s?cluster=${encodeURIComponent(clusterId)}`);
   };
 
   return (
@@ -196,7 +196,7 @@ export const HeroClusterPanel: React.FC = () => {
 
         <Box
           component={Link}
-          href="/systems/baremetal-k8s"
+          href="/systems/self-managed-k8s"
           sx={{
             display: "inline-flex",
             alignItems: "center",

@@ -52,7 +52,7 @@ const getClusterNodes = (
   slug: ClusterTopologySpec["slug"]
 ): SelectedNodeInfo[] => {
   const out: SelectedNodeInfo[] = [];
-  const isMesh = slug === "ha-cluster-spike";
+  const isMesh = slug === "ha-cluster-evaluation";
   if (cluster.layout?.kind === "kubeadm") {
     for (let i = 0; i < cluster.layout.lb; i++) {
       const n = String(i + 1).padStart(2, "0");
@@ -612,7 +612,7 @@ export const ClusterExplorerView: React.FC<ClusterExplorerViewProps> = ({
   const [killedClusters, setKilledClusters] = useState<string[]>([]);
   const [showLegend, setShowLegend] = useState(true);
   const [showFailover, setShowFailover] = useState(true);
-  const isMeshSpike = slug === "ha-cluster-spike";
+  const isMeshSpike = slug === "ha-cluster-evaluation";
   const killableIds: readonly string[] = isMeshSpike
     ? ["openstack", "proxmox", "hyper-v"]
     : ["prod-main", "prod-backup", "dev-main", "dev-backup", "infra"];
@@ -981,7 +981,7 @@ export const ClusterExplorerView: React.FC<ClusterExplorerViewProps> = ({
         </Box>
 
         <Box sx={{ display: "flex", alignItems: "stretch", flexShrink: 0 }}>
-          {(["baremetal-k8s", "ha-cluster-spike"] as const).map((tabSlug) => {
+          {(["self-managed-k8s", "ha-cluster-evaluation"] as const).map((tabSlug) => {
             const item = CLUSTER_TOPOLOGIES[tabSlug];
             const isActive = tabSlug === slug;
             return (

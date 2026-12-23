@@ -9,7 +9,6 @@ const NAV_LINKS = [
   { href: "#architecture", label: "Architecture" },
   { href: "#experience", label: "Experience" },
   { href: "#systems", label: "Systems" },
-  { href: "#capabilities", label: "Capabilities" },
   { href: "#certifications", label: "Certifications" },
   { href: "#contact", label: "Contact" },
 ];

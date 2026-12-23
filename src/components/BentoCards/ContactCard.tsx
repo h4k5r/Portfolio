@@ -50,7 +50,7 @@ export const ContactCard: React.FC = () => {
             lineHeight: 1.6,
           }}
         >
-          Platform engineering, bare-metal Kubernetes, GitOps, and distributed
+          Platform engineering, Kubernetes, GitOps, and distributed
           systems. Based in {location}. LinkedIn DMs are the fastest way to
           reach me.
         </Typography>

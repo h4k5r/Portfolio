@@ -1,6 +1,6 @@
-export interface SkillCategory {
-  category: string;
-  skills: string[];
+export interface FoundationItem {
+  label: string;
+  value: string;
 }
 
 export interface CertificationItem {
@@ -38,7 +38,7 @@ export interface ExperienceItem {
   technologies: string[];
 }
 
-export type ProjectStatus = "PROD" | "R&D SPIKE" | "POC" | "ALPHA";
+export type ProjectStatus = "PROD" | "EVALUATION" | "POC" | "ALPHA";
 
 export interface ProjectItem {
   id: string;
@@ -69,6 +69,7 @@ export interface PortfolioData {
     organization: string;
     location: string;
     linkedin: string;
+    cvUrl: string;
     summary: string;
     stats: {
       label: string;
@@ -76,7 +77,7 @@ export interface PortfolioData {
       highlight?: boolean;
     }[];
   };
-  skills: SkillCategory[];
+  foundations: FoundationItem[];
   certifications: CertificationItem[];
   architectureLayers: ArchitectureLayer[];
   experience: ExperienceItem[];
@@ -85,8 +86,8 @@ export interface PortfolioData {
 }
 
 export const PLATFORM_PROJECT_IDS = [
-  "baremetal-k8s",
-  "ha-cluster-spike",
+  "self-managed-k8s",
+  "ha-cluster-evaluation",
   "otel-collector",
 ] as const;
 
@@ -103,90 +104,22 @@ export const portfolioData: PortfolioData = {
     organization: "UKRI STFC (ISIS Neutron and Muon Source)",
     location: "Oxfordshire / Didcot, United Kingdom",
     linkedin: "https://linkedin.com/in/hariharan-kurathallvar-sriram",
+    cvUrl: "/hariharan-sriram-cv.pdf",
     summary:
-      "Platform Engineer with 4+ years of production experience at UKRI STFC (ISIS Neutron and Muon Source). Builds and operates bare-metal Kubernetes clusters, ArgoCD GitOps delivery, self-hosted GitHub Actions ARC runners, the LGTM observability stack, and Vault/Cilium security controls to support scientific research systems.",
+      "Platform Engineer with 4+ years of production experience at UKRI STFC (ISIS Neutron and Muon Source). Builds and operates self-managed Kubernetes clusters, ArgoCD GitOps delivery, self-hosted GitHub Actions ARC runners, the LGTM observability stack, and Vault/Cilium security controls to support scientific research systems.",
     stats: [
       { value: "4+ Years", label: "UKRI STFC (ISIS) · Since Sept 2022", highlight: false },
-      { value: "5 Clusters", label: "Single-Zone Bare-Metal K8s (Dev & Prod)", highlight: true },
+      { value: "5 Clusters", label: "Self-Managed, Single-Zone K8s", highlight: true },
       { value: "20+ Apps", label: "ArgoCD & GitHub Actions ARC", highlight: false },
       { value: "Kubestronaut", label: "CKA · CKAD · CKS · KCSA · KCNA", highlight: true },
     ],
   },
-  skills: [
+  foundations: [
     {
-      category: "Orchestration & Compute",
-      skills: [
-        "Kubernetes (Bare-Metal, Kubeadm, Cluster API, Node Lifecycle)",
-        "Docker",
-        "Containerd",
-        "Longhorn (Distributed Block Storage, Snapshots)",
-        "OpenStack",
-      ],
+      label: "Languages",
+      value: "Bash, Python, TypeScript, Java (8, 17), SQL, Go (familiar)",
     },
-    {
-      category: "Cloud, Security & Networking",
-      skills: [
-        "Cilium (eBPF CNI, Cluster Mesh, Network Policies)",
-        "HAProxy (DNS Round-Robin, L4/L7 Load Balancing, Health Checks)",
-        "HashiCorp Vault (Dynamic Secrets, Transit Encryption)",
-        "Zero-Trust Architecture",
-        "mTLS",
-      ],
-    },
-    {
-      category: "Infrastructure as Code & GitOps",
-      skills: [
-        "ArgoCD (Declarative CD, ApplicationSets)",
-        "Terraform",
-        "Ansible",
-        "GitHub Actions ARC (Actions Runner Controller)",
-        "Helm",
-        "Jenkins",
-        "Linux (RHEL, Debian, Ubuntu)",
-      ],
-    },
-    {
-      category: "Observability & Telemetry",
-      skills: [
-        "LGTM Stack (Loki, Grafana, Tempo, Mimir)",
-        "OpenTelemetry (OTel Collector, Trace Ingestion)",
-        "Prometheus",
-        "Distributed Tracing",
-        "High-Cardinality Metrics",
-        "Alertmanager",
-        "Synthetic Monitoring",
-      ],
-    },
-    {
-      category: "Stateful Operators & Storage",
-      skills: [
-        "RabbitMQ Operator",
-        "KeyDB Replication",
-        "Distributed Storage Orchestration",
-      ],
-    },
-    {
-      category: "Languages & Scripting",
-      skills: [
-        "Go (Familiar)",
-        "Bash/Shell",
-        "Python",
-        "TypeScript",
-        "Java (8, 17)",
-        "SQL",
-      ],
-    },
-    {
-      category: "Architectural Paradigms",
-      skills: [
-        "Internal Developer Platforms (IDP)",
-        "Multi-Cluster Federation",
-        "GitOps Workflows",
-        "High-Availability Systems",
-        "Microservices Resilience",
-        "Domain-Driven Design (DDD)",
-      ],
-    },
+    { label: "Linux", value: "RHEL, Debian, Ubuntu" },
   ],
   certifications: [
     {
@@ -237,7 +170,7 @@ export const portfolioData: PortfolioData = {
       layerNumber: "01",
       name: "Compute, Storage & Stateful",
       summary:
-        "Single-zone bare-metal Kubernetes on IT-provisioned machines, distributed block storage, multi-hypervisor evaluation, and stateful operators.",
+        "Self-managed, single-zone Kubernetes on IT-provisioned machines, distributed block storage, multi-hypervisor evaluation, and stateful operators.",
       nodes: [
         "Kubeadm",
         "Cluster API",
@@ -252,7 +185,7 @@ export const portfolioData: PortfolioData = {
         "RabbitMQ Operator",
         "KeyDB Replication",
       ],
-      projectIds: ["baremetal-k8s", "ha-cluster-spike"],
+      projectIds: ["self-managed-k8s", "ha-cluster-evaluation"],
     },
     {
       id: "networking",
@@ -262,14 +195,14 @@ export const portfolioData: PortfolioData = {
         "eBPF networking, inter-pod isolation, dynamic secret injection, transit encryption, and load balancing.",
       nodes: [
         "Cilium (eBPF CNI)",
-        "Cluster Mesh (Spike)",
+        "Cluster Mesh (Evaluation)",
         "Network Policies",
         "HAProxy",
         "HashiCorp Vault",
         "Zero-Trust",
         "mTLS",
       ],
-      projectIds: ["baremetal-k8s", "ha-cluster-spike"],
+      projectIds: ["self-managed-k8s", "ha-cluster-evaluation"],
     },
     {
       id: "gitops",
@@ -284,7 +217,7 @@ export const portfolioData: PortfolioData = {
         "Helm",
         "Jenkins",
       ],
-      projectIds: ["baremetal-k8s", "visits-modernization"],
+      projectIds: ["self-managed-k8s", "visits-modernization"],
     },
     {
       id: "observability",
@@ -301,7 +234,7 @@ export const portfolioData: PortfolioData = {
         "Prometheus",
         "Alertmanager",
       ],
-      projectIds: ["baremetal-k8s", "otel-collector"],
+      projectIds: ["self-managed-k8s", "otel-collector"],
     },
     {
       id: "workloads",
@@ -329,8 +262,8 @@ export const portfolioData: PortfolioData = {
       isCurrent: true,
       description: [
         {
-          label: "Bare-Metal Cluster Architecture & Storage",
-          text: "Architected, bootstrapped, and configured 5 single-zone bare-metal Kubernetes clusters across dev and prod environments (4 workload clusters: main & backup per environment, plus 1 separate infra cluster) on IT-provisioned machines: Kubeadm with Longhorn distributed block storage for the main and infra clusters, and single-node MicroK8s for the backups to keep failover simple to operate during an incident; eliminated vendor lock-in and provided resilient PVCs for stateful workloads.",
+          label: "Cluster Architecture & Storage",
+          text: "Architected, bootstrapped, and configured 5 self-managed, single-zone Kubernetes clusters across dev and prod environments (4 workload clusters: main & backup per environment, plus 1 separate infra cluster) on IT-provisioned machines: Kubeadm with Longhorn distributed block storage for the main and infra clusters, and single-node MicroK8s for the backups to keep failover simple to operate during an incident; provided resilient PVCs for stateful workloads.",
         },
         {
           label: "GitOps Continuous Delivery Engine",
@@ -338,7 +271,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           label: "Centralized Observability Stack (LGTM)",
-          text: "Deployed and standardized the full LGTM telemetry stack (Loki, Grafana, Tempo, Mimir) across all 4 workload clusters and 20+ services; unified log aggregation, high-cardinality Prometheus metrics, and distributed tracing to streamline incident diagnosis.",
+          text: "Deployed and standardized the full LGTM telemetry stack (Loki, Grafana, Tempo, Mimir) across all 5 clusters and 20+ services; unified log aggregation, high-cardinality Prometheus metrics, and distributed tracing to streamline incident diagnosis.",
         },
         {
           label: "Multi-Cluster Mesh & High-Availability Evaluation",
@@ -350,11 +283,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           label: "Internal Developer Platform (IDP) & Enablement",
-          text: "Authored platform architecture documentation, established VM lifecycle maintenance protocols, and led technical workshops training 11–20 software engineers across 2–4 teams on bare-metal cluster creation, operations, and troubleshooting.",
-        },
-        {
-          label: "Service Modernization & Rapid Delivery",
-          text: "Productionized a resource allocation and cost award system facing a hard 3-month shutdown deadline to replace legacy tooling; refactored a monolithic prototype into modular TypeScript/Express services with 9 normalized SQL tables, 20 API endpoints, Zod validation, OpenAPI specs, and containerized deployment manifests.",
+          text: "Authored platform architecture documentation, established node lifecycle maintenance protocols, and led technical workshops training 11–20 software engineers across 2–4 teams on cluster creation, operations, and troubleshooting.",
         },
       ],
       technologies: [
@@ -398,10 +327,6 @@ export const portfolioData: PortfolioData = {
           label: "OpenTelemetry Collector PoC",
           text: "Researched, built, and demonstrated a Proof of Concept integrating mishmash.io’s custom OpenTelemetry collector for microservice trace and metric collection.",
         },
-        {
-          label: "Telemetry Pipeline Integration",
-          text: "Demonstrated end-to-end telemetry export and observability pipeline integration.",
-        },
       ],
       technologies: [
         "OpenTelemetry",
@@ -431,18 +356,6 @@ export const portfolioData: PortfolioData = {
           label: "Microservices Architecture & Notification Engine",
           text: "Engineered a greenfield Spring Boot microservice to broadcast system-wide alerts across microfrontends, packaged as a containerized service to standardize cross-app notifications.",
         },
-        {
-          label: "API Parallelization & Shared Maven Architecture",
-          text: "Built Java 17 REST APIs running in parallel with legacy Java SOAP services, extracting common business logic into a shared Maven domain core to eliminate duplicate code.",
-        },
-        {
-          label: "Runtime Modernization & Vulnerability Remediation",
-          text: "Migrated backend runtimes across 3 core facility access applications (Visits, Safety Test, User Check) from Java 8 to Java 17, eliminating critical CVE vulnerabilities and modernizing execution performance.",
-        },
-        {
-          label: "Automated Contract Testing",
-          text: "Introduced automated endpoint contract testing suites using REST Assured, increasing regression test coverage across core microservice endpoints and preventing regressions prior to deployment.",
-        },
       ],
       technologies: [
         "Bash",
@@ -462,17 +375,17 @@ export const portfolioData: PortfolioData = {
   ],
   projects: [
     {
-      id: "baremetal-k8s",
-      title: "Bare-Metal Kubernetes & GitOps Platform",
-      subtitle: "On-Premises Internal Developer Platform",
+      id: "self-managed-k8s",
+      title: "Self-Managed Kubernetes & GitOps Platform",
+      subtitle: "Internal Developer Platform",
       organization: "UKRI STFC (ISIS)",
       period: "Sept 2024 – Present",
       status: "PROD",
       description:
-        "Architected and operated 5 single-zone bare-metal Kubernetes clusters across dev and prod on IT-provisioned machines, eliminating external cloud hosting spend and vendor lock-in. Main and infra clusters run Kubeadm and Longhorn; backups run single-node MicroK8s, so there is less to manage in a crisis.",
+        "Architected and operated 5 self-managed, single-zone Kubernetes clusters across dev and prod on IT-provisioned machines. Main and infra clusters run Kubeadm and Longhorn; backups run single-node MicroK8s, so there is less to manage in a crisis.",
       highlights: [
         "GitOps continuous delivery with ArgoCD & GitHub Actions ARC across 20+ apps and repositories",
-        "LGTM stack (Loki, Grafana, Tempo, Mimir) across all 4 workload clusters and 20+ services",
+        "LGTM stack (Loki, Grafana, Tempo, Mimir) across all 5 clusters and 20+ services",
         "Hardened with HashiCorp Vault dynamic secrets, Cilium network policies, and mTLS",
       ],
       technologies: [
@@ -487,18 +400,18 @@ export const portfolioData: PortfolioData = {
       tag: "Platform / IDP",
     },
     {
-      id: "ha-cluster-spike",
+      id: "ha-cluster-evaluation",
       title: "Multi-Cluster HA Failover Evaluation",
       subtitle: "3-Cluster Multi-Hypervisor Benchmark",
       organization: "UKRI STFC (ISIS)",
       period: "2024",
-      status: "R&D SPIKE",
+      status: "EVALUATION",
       description:
         "Engineered a 3-cluster HA evaluation platform across OpenStack, Proxmox, and Hyper-V to benchmark multi-hypervisor meshing vs. maintainable single-zone operations.",
       highlights: [
         "Automated infrastructure provisioning using Terraform & Ansible",
         "Cross-node networking and routing via Cilium Cluster Mesh & HAProxy health checks",
-        "Evaluated stateful operators (RabbitMQ, KeyDB replication); steered org toward single-zone bare-metal",
+        "Evaluated stateful operators (RabbitMQ, KeyDB replication); steered org toward simpler single-zone clusters",
       ],
       technologies: [
         "Terraform",
@@ -509,7 +422,7 @@ export const portfolioData: PortfolioData = {
         "Cilium Mesh",
         "HAProxy",
       ],
-      tag: "Evaluation Spike",
+      tag: "Platform Evaluation",
     },
     {
       id: "otel-collector",

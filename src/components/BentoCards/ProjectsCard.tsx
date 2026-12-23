@@ -21,7 +21,7 @@ const ClusterThumbnail3D = dynamic(
   { ssr: false }
 );
 
-const EXPLORER_ROUTES = new Set(["baremetal-k8s", "ha-cluster-spike"]);
+const EXPLORER_ROUTES = new Set(["self-managed-k8s", "ha-cluster-evaluation"]);
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -30,7 +30,7 @@ const STATUS_META: Record<
   { dot: string; label: string }
 > = {
   PROD: { dot: "#34B27B", label: "Production" },
-  "R&D SPIKE": { dot: "#4C8DFF", label: "R&D spike" },
+  EVALUATION: { dot: "#4C8DFF", label: "Evaluation" },
   POC: { dot: "#8E95A0", label: "PoC" },
   ALPHA: { dot: "#8E95A0", label: "Alpha" },
 };
@@ -51,7 +51,7 @@ const ProjectCell: React.FC<{ proj: ProjectItem; featured?: boolean }> = ({
         borderTop:
           proj.status === "PROD" && featured
             ? "2px solid #34B27B"
-            : proj.status === "R&D SPIKE" && featured
+            : proj.status === "EVALUATION" && featured
               ? "2px solid #4C8DFF"
               : featured
                 ? "2px solid #343A44"

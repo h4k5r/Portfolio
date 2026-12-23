@@ -76,10 +76,10 @@ export interface ZonePlaneSpec {
 }
 
 export interface ClusterTopologySpec {
-  slug: "baremetal-k8s" | "ha-cluster-spike";
+  slug: "self-managed-k8s" | "ha-cluster-evaluation";
   title: string;
   shortLabel: string;
-  status: "Production" | "R&D spike";
+  status: "Production" | "Evaluation";
   statusColor: string;
   subtitle: string;
   overview: string;
@@ -102,9 +102,9 @@ export const CLUSTER_TOPOLOGIES: Record<
   ClusterTopologySpec["slug"],
   ClusterTopologySpec
 > = {
-  "baremetal-k8s": {
-    slug: "baremetal-k8s",
-    title: "Bare-metal Kubernetes & GitOps platform",
+  "self-managed-k8s": {
+    slug: "self-managed-k8s",
+    title: "Self-managed Kubernetes & GitOps platform",
     shortLabel: "5-cluster platform",
     status: "Production",
     statusColor: "#34B27B",
@@ -694,17 +694,17 @@ export const CLUSTER_TOPOLOGIES: Record<
       },
     ],
   },
-  "ha-cluster-spike": {
-    slug: "ha-cluster-spike",
+  "ha-cluster-evaluation": {
+    slug: "ha-cluster-evaluation",
     title: "Multi-cluster HA failover evaluation",
-    shortLabel: "3-cluster HA spike",
-    status: "R&D spike",
+    shortLabel: "3-cluster HA evaluation",
+    status: "Evaluation",
     statusColor: "#4C8DFF",
     subtitle: "UKRI STFC (ISIS) · 3-hypervisor benchmark (2024)",
     overview:
       "Evaluation platform spanning OpenStack, Proxmox, and Hyper-V — each running an 8-node Kubeadm cluster (2 LB, 3 CP, 3 workers) provisioned with Terraform and Ansible, joined via Cilium Cluster Mesh and fronted by DNS round-robin (no single central load balancer) with active health checks, connected to external S3 object storage and external databases.",
     outcome:
-      "Governance outcome: multi-hypervisor meshing incurred excessive maintenance overhead, steering investment into the maintainable single-zone bare-metal model.",
+      "Governance outcome: multi-hypervisor meshing incurred excessive maintenance overhead, steering investment into the more maintainable single-zone model.",
     cameraPos: [12.4, 10.6, 16.4],
     cameraTarget: [0, 0, 0.8],
     frustumSize: 12.6,
@@ -756,7 +756,7 @@ export const CLUSTER_TOPOLOGIES: Record<
         ],
         notes: [
           "8 nodes total: 2 load balancers, 3 small control plane nodes, 3 large worker nodes.",
-          "Part of the 2024 evaluation spike (not production).",
+          "Part of the 2024 evaluation (not production).",
         ],
         accentHex: "#ED1844",
         baseColor: 0x191013,

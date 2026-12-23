@@ -1,14 +1,13 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Typography, Box, Button } from "@mui/material";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import { portfolioData } from "@/data/portfolioData";
 
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-
 export const HeroCard: React.FC = () => {
-  const { name, title, organization, location, summary, linkedin } =
+  const { name, title, organization, location, summary, linkedin, cvUrl } =
     portfolioData.personal;
 
   return (
@@ -74,44 +73,6 @@ export const HeroCard: React.FC = () => {
           {title}
         </Typography>
 
-        <Box
-          component="a"
-          href="#certifications"
-          sx={{
-            display: "inline-flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            gap: 1,
-            mb: 3,
-            px: 1.5,
-            py: 0.75,
-            border: "1px solid #22262C",
-            bgcolor: "#101215",
-            fontFamily: "var(--font-geist-mono), monospace",
-            fontSize: "0.75rem",
-            color: "#C8CDD5",
-            transition: `border-color 150ms ${EASE}`,
-            "&:hover": {
-              borderColor: "#4C8DFF",
-            },
-          }}
-        >
-          <Box
-            component="span"
-            aria-hidden="true"
-            sx={{ width: 6, height: 6, bgcolor: "#34B27B", flexShrink: 0 }}
-          />
-          <Box component="span" sx={{ color: "#F2F4F7", fontWeight: 500 }}>
-            Kubestronaut
-          </Box>
-          <Box component="span" aria-hidden="true" sx={{ color: "#343A44" }}>
-            ·
-          </Box>
-          <Box component="span" sx={{ color: "#8E95A0" }}>
-            CKA · CKAD · CKS · KCSA · KCNA
-          </Box>
-        </Box>
-
         <Typography
           variant="body1"
           sx={{
@@ -134,8 +95,9 @@ export const HeroCard: React.FC = () => {
         }}
       >
         <Button
+          component={Link}
           variant="contained"
-          href="#architecture"
+          href="/systems/self-managed-k8s"
           sx={{
             bgcolor: "#4C8DFF",
             color: "#0A0B0D",
@@ -149,7 +111,7 @@ export const HeroCard: React.FC = () => {
             },
           }}
         >
-          Explore stack
+          Break my clusters
         </Button>
 
         <Button
@@ -174,6 +136,28 @@ export const HeroCard: React.FC = () => {
           }}
         >
           Connect on LinkedIn
+        </Button>
+
+        <Button
+          component="a"
+          href={cvUrl}
+          download
+          variant="outlined"
+          sx={{
+            borderColor: "#343A44",
+            color: "#F2F4F7",
+            fontWeight: 500,
+            minHeight: 48,
+            px: 2.5,
+            borderRadius: 0,
+            width: { xs: "100%", sm: "auto" },
+            "&:hover": {
+              borderColor: "#4C8DFF",
+              bgcolor: "#16191D",
+            },
+          }}
+        >
+          Download CV
         </Button>
       </Box>
     </Box>

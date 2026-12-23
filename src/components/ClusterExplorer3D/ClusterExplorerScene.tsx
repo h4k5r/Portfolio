@@ -55,7 +55,7 @@ const buildNodeInfo = (
   slug: ClusterTopologySpec["slug"]
 ): SelectedNodeInfo => {
   const num = String(index + 1).padStart(2, "0");
-  const isMesh = slug === "ha-cluster-spike";
+  const isMesh = slug === "ha-cluster-evaluation";
   switch (kind) {
     case "lb":
       return index === 0
@@ -1481,7 +1481,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       const selCluster = selectedClusterRef.current;
       const selNode = selectedNodeRef.current;
       const killed = killedRef.current;
-      const isMeshSpike = topology.slug === "ha-cluster-spike";
+      const isMeshSpike = topology.slug === "ha-cluster-evaluation";
       const aliveCount = isMeshSpike
         ? meshClusterIds.filter((id) => !killed.has(id)).length
         : 3;
@@ -1669,7 +1669,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       }
 
       const killed = killedRef.current;
-      const isMeshSpike = topology.slug === "ha-cluster-spike";
+      const isMeshSpike = topology.slug === "ha-cluster-evaluation";
       const aliveCount = isMeshSpike
         ? meshClusterIds.filter((id) => !killed.has(id)).length
         : 3;

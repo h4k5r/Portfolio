@@ -6,7 +6,7 @@ import { Box, Typography } from "@mui/material";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import { portfolioData } from "@/data/portfolioData";
 
-const EXPLORER_ROUTES = new Set(["baremetal-k8s", "ha-cluster-spike"]);
+const EXPLORER_ROUTES = new Set(["self-managed-k8s", "ha-cluster-evaluation"]);
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -20,13 +20,13 @@ const LAYER_ORDER = [
 
 const STATUS_DOT: Record<string, string> = {
   PROD: "#34B27B",
-  "R&D SPIKE": "#4C8DFF",
+  EVALUATION: "#4C8DFF",
   POC: "#8E95A0",
   ALPHA: "#8E95A0",
 };
 
 export const PlatformTopology: React.FC = () => {
-  const { architectureLayers, projects } = portfolioData;
+  const { architectureLayers, foundations, projects } = portfolioData;
 
   const orderedLayers = LAYER_ORDER.map((id) =>
     architectureLayers.find((layer) => layer.id === id)
@@ -79,8 +79,7 @@ export const PlatformTopology: React.FC = () => {
             lineHeight: 1.55,
           }}
         >
-          From bare-metal compute, storage, and stateful operators up to hosted
-          workloads.
+          From compute, storage, and stateful operators up to hosted workloads.
         </Typography>
       </Box>
 
@@ -275,8 +274,8 @@ export const PlatformTopology: React.FC = () => {
                           <span>
                             {proj.status === "PROD"
                               ? "Production"
-                              : proj.status === "R&D SPIKE"
-                                ? "R&D spike"
+                              : proj.status === "EVALUATION"
+                                ? "Evaluation"
                                 : "PoC"}
                           </span>
                         </Box>
@@ -308,6 +307,37 @@ export const PlatformTopology: React.FC = () => {
             </Box>
           );
         })}
+      </Box>
+
+      {/* Languages and operating systems used across every layer */}
+      <Box
+        component="dl"
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+          gap: 2,
+          px: { xs: 2, sm: 3, md: 4 },
+          py: 3,
+          m: 0,
+          borderTop: "1px solid #22262C",
+        }}
+      >
+        {foundations.map((item) => (
+          <Box key={item.label}>
+            <Typography
+              component="dt"
+              sx={{ fontSize: "0.875rem", color: "#8E95A0", mb: 0.5 }}
+            >
+              {item.label}
+            </Typography>
+            <Typography
+              component="dd"
+              sx={{ fontSize: "0.9375rem", color: "#F2F4F7", m: 0 }}
+            >
+              {item.value}
+            </Typography>
+          </Box>
+        ))}
       </Box>
     </Box>
   );

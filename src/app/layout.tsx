@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Hariharan Kurathallvar Sriram | Platform Engineer",
   description:
-    "Platform Engineer with 4+ years of production experience at UKRI STFC (ISIS Neutron and Muon Source). Kubestronaut (CKA, CKAD, CKS, KCSA, KCNA). Bare-metal Kubernetes, ArgoCD, Cilium, LGTM, OpenTelemetry, HashiCorp Vault.",
+    "Platform Engineer with 4+ years of production experience at UKRI STFC (ISIS Neutron and Muon Source). Kubestronaut (CKA, CKAD, CKS, KCSA, KCNA). Self-managed Kubernetes, ArgoCD, Cilium, LGTM, OpenTelemetry, HashiCorp Vault.",
   keywords: [
     "Hariharan Sriram",
     "Hariharan Kurathallvar Sriram",
@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "UKRI STFC",
     "Oxfordshire",
     "Kubernetes",
-    "Bare-Metal",
     "Kubeadm",
     "Longhorn",
     "ArgoCD",
@@ -54,7 +53,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Hariharan Kurathallvar Sriram | Platform Engineer",
     description:
-      "4+ Years @ UKRI STFC (ISIS) · Kubestronaut (CKA/CKAD/CKS/KCSA/KCNA) · Bare-Metal Kubernetes, ArgoCD, Cilium, LGTM & HashiCorp Vault.",
+      "4+ Years @ UKRI STFC (ISIS) · Kubestronaut (CKA/CKAD/CKS/KCSA/KCNA) · Self-Managed Kubernetes, ArgoCD, Cilium, LGTM & HashiCorp Vault.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_GB",
@@ -64,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Hariharan Kurathallvar Sriram | Platform Engineer",
     description:
-      "4+ Years @ UKRI STFC (ISIS) · Kubestronaut · Bare-Metal Kubernetes, ArgoCD, Cilium, LGTM & Vault.",
+      "4+ Years @ UKRI STFC (ISIS) · Kubestronaut · Self-Managed Kubernetes, ArgoCD, Cilium, LGTM & Vault.",
   },
 };
 
