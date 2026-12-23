@@ -263,6 +263,8 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
         powerPreference: "low-power",
       });
     } catch {
+      // WebGL support is only known once the renderer is created
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setWebglFailed(true);
       return;
     }
@@ -1349,7 +1351,6 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
     let pointerDownPos = { x: 0, y: 0 };
     let hoveredClusterId: string | null = null;
     let hoveredNodeId: string | null = null;
-    let isPointerInside = false;
     let isDragging = false;
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -1361,7 +1362,6 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
         (pointerPx.x / rect.width) * 2 - 1,
         -(pointerPx.y / rect.height) * 2 + 1
       );
-      isPointerInside = true;
 
       if (isDragging) {
         onHoverRef.current?.(null);
@@ -1405,7 +1405,6 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
     };
 
     const handlePointerLeave = () => {
-      isPointerInside = false;
       isDragging = false;
       hoveredClusterId = null;
       hoveredNodeId = null;

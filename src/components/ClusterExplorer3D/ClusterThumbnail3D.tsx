@@ -28,6 +28,8 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
         powerPreference: "low-power",
       });
     } catch {
+      // WebGL support is only known once the renderer is created
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setWebglFailed(true);
       return;
     }
@@ -278,6 +280,8 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
         camera.bottom = -size / 2;
         camera.updateProjectionMatrix();
         renderer.setSize(cw, ch);
+        // Resizing clears the canvas, and no loop redraws it under reduced motion
+        renderer.render(scene, camera);
       }
     });
     resizeObserver.observe(container);

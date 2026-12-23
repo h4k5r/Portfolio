@@ -362,6 +362,7 @@ export const CLUSTER_TOPOLOGIES: Record<
           "Single giant node running MicroK8s as the paired standby failover target behind prod-proxy.",
         components: ["MicroK8s", "Single-node standby"],
         notes: [
+          "Runs MicroK8s by choice: a standby should be easy to operate in a crisis, not add complex tooling to the problem.",
           "Standby upstream target behind prod-proxy (dashed route indicates failover path).",
         ],
         accentHex: "#34B27B",
@@ -404,6 +405,7 @@ export const CLUSTER_TOPOLOGIES: Record<
           "Single giant node running MicroK8s as the paired standby failover target behind dev-proxy.",
         components: ["MicroK8s", "Single-node standby"],
         notes: [
+          "Runs MicroK8s by choice: a standby should be easy to operate in a crisis, not add complex tooling to the problem.",
           "Mirrors the production backup layout behind dev-proxy.",
         ],
         accentHex: "#8E95A0",

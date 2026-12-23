@@ -330,7 +330,7 @@ export const portfolioData: PortfolioData = {
       description: [
         {
           label: "Bare-Metal Cluster Architecture & Storage",
-          text: "Architected, bootstrapped, and configured 5 single-zone bare-metal Kubernetes clusters across dev and prod environments (4 workload clusters: main & backup per environment, plus 1 separate infra cluster) on IT-provisioned machines using Kubeadm and Longhorn distributed block storage; eliminated vendor lock-in and provided resilient PVCs for stateful workloads.",
+          text: "Architected, bootstrapped, and configured 5 single-zone bare-metal Kubernetes clusters across dev and prod environments (4 workload clusters: main & backup per environment, plus 1 separate infra cluster) on IT-provisioned machines: Kubeadm with Longhorn distributed block storage for the main and infra clusters, and single-node MicroK8s for the backups to keep failover simple to operate during an incident; eliminated vendor lock-in and provided resilient PVCs for stateful workloads.",
         },
         {
           label: "GitOps Continuous Delivery Engine",
@@ -469,7 +469,7 @@ export const portfolioData: PortfolioData = {
       period: "Sept 2024 – Present",
       status: "PROD",
       description:
-        "Architected and operated 5 single-zone bare-metal Kubernetes clusters across dev and prod on IT-provisioned machines using Kubeadm and Longhorn, eliminating external cloud hosting spend and vendor lock-in.",
+        "Architected and operated 5 single-zone bare-metal Kubernetes clusters across dev and prod on IT-provisioned machines, eliminating external cloud hosting spend and vendor lock-in. Main and infra clusters run Kubeadm and Longhorn; backups run single-node MicroK8s, so there is less to manage in a crisis.",
       highlights: [
         "GitOps continuous delivery with ArgoCD & GitHub Actions ARC across 20+ apps and repositories",
         "LGTM stack (Loki, Grafana, Tempo, Mimir) across all 4 workload clusters and 20+ services",

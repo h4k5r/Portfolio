@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ThemeRegistry from "@/theme/ThemeRegistry";
+import { SITE_NAME, SITE_URL } from "@/data/site";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -26,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hari.engineer"),
+  metadataBase: new URL(SITE_URL),
   title: "Hariharan Kurathallvar Sriram | Platform Engineer",
   description:
     "Platform Engineer with 4+ years of production experience at UKRI STFC (ISIS Neutron and Muon Source). Kubestronaut (CKA, CKAD, CKS, KCSA, KCNA). Bare-metal Kubernetes, ArgoCD, Cilium, LGTM, OpenTelemetry, HashiCorp Vault.",
@@ -54,8 +55,8 @@ export const metadata: Metadata = {
     title: "Hariharan Kurathallvar Sriram | Platform Engineer",
     description:
       "4+ Years @ UKRI STFC (ISIS) · Kubestronaut (CKA/CKAD/CKS/KCSA/KCNA) · Bare-Metal Kubernetes, ArgoCD, Cilium, LGTM & HashiCorp Vault.",
-    url: "https://hari.engineer",
-    siteName: "Hariharan Kurathallvar Sriram",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "en_GB",
     type: "website",
   },

@@ -676,10 +676,6 @@ export const ClusterExplorerView: React.FC<ClusterExplorerViewProps> = ({
     };
   })();
 
-  useEffect(() => {
-    setKilledClusters([]);
-  }, [slug]);
-
   const handleToggleKill = (clusterId: string) => {
     setKilledClusters((prev) =>
       prev.includes(clusterId)
@@ -695,6 +691,8 @@ export const ClusterExplorerView: React.FC<ClusterExplorerViewProps> = ({
   useEffect(() => {
     const paramCluster = searchParams.get("cluster");
     if (paramCluster && topology.clusters.some((c) => c.id === paramCluster)) {
+      // Keeps the selection in step with ?cluster= links and back/forward
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSelectedClusterId(paramCluster);
       setSelectedNode(null);
     }
@@ -1256,7 +1254,7 @@ export const ClusterExplorerView: React.FC<ClusterExplorerViewProps> = ({
             position: "absolute",
             top: 16,
             left: 16,
-            right: { md: selectedCluster ? 376 : 160 },
+            right: { md: selectedCluster ? 520 : 160 },
             display: { xs: "none", md: "flex" },
             flexWrap: "wrap",
             gap: 1,
