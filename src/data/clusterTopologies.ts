@@ -626,7 +626,7 @@ export const CLUSTER_TOPOLOGIES: Record<
       {
         from: "infra",
         to: "dev-main",
-        label: "ArgoCD delivery & ARC runners",
+        label: "ArgoCD delivery, ARC runners & LGTM telemetry",
         color: 0x2e5fb8,
         pulseCount: 1,
         speed: 0.18,
@@ -880,7 +880,7 @@ export const CLUSTER_TOPOLOGIES: Record<
         role: "DNS round-robin (no single LB)",
         nodeSummary: "Resolves to healthy cluster endpoints",
         summary:
-          "DNS round-robin resolves client requests across OpenStack, Proxmox, and Hyper-V instead of routing through a single central load balancer. Each cluster handles its own load balancing and active health checks.",
+          "DNS round-robin resolves client requests to floating IPs across OpenStack, Proxmox, and Hyper-V instead of routing through a single central load balancer. Each floating IP points to an HAProxy load balancer with active health checks.",
         components: ["DNS round-robin", "Active health checks", "Per-cluster HAProxy"],
         notes: [
           "Logical DNS resolution layer — not a single load balancer appliance.",

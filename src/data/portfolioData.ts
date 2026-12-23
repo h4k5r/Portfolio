@@ -275,7 +275,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           label: "Multi-Cluster Mesh & High-Availability Evaluation",
-          text: "Engineered a 3-cluster high-availability evaluation platform across OpenStack, Proxmox, and Hyper-V using Terraform, Ansible, Kubeadm, and Cilium Cluster Mesh; integrated HAProxy DNS round-robin routing with active health checks and stateful operators (RabbitMQ, KeyDB replication).",
+          text: "Engineered a 3-cluster high-availability evaluation platform across OpenStack, Proxmox, and Hyper-V using Terraform, Ansible, Kubeadm, and Cilium Cluster Mesh; used DNS round-robin across floating IPs pointing to HAProxy load balancers with active health checks, and integrated stateful operators (RabbitMQ, KeyDB replication).",
         },
         {
           label: "Zero-Trust Security & Secrets Governance",
@@ -379,7 +379,7 @@ export const portfolioData: PortfolioData = {
       title: "Self-Managed Kubernetes & GitOps Platform",
       subtitle: "Internal Developer Platform",
       organization: "UKRI STFC (ISIS)",
-      period: "Sept 2024 – Present",
+      period: "Ongoing",
       status: "PROD",
       description:
         "Architected and operated 5 self-managed, single-zone Kubernetes clusters across dev and prod on IT-provisioned machines. Main and infra clusters run Kubeadm and Longhorn; backups run single-node MicroK8s, so there is less to manage in a crisis.",
@@ -404,7 +404,7 @@ export const portfolioData: PortfolioData = {
       title: "Multi-Cluster HA Failover Evaluation",
       subtitle: "3-Cluster Multi-Hypervisor Benchmark",
       organization: "UKRI STFC (ISIS)",
-      period: "2024",
+      period: "Late 2024",
       status: "EVALUATION",
       description:
         "Engineered a 3-cluster HA evaluation platform across OpenStack, Proxmox, and Hyper-V to benchmark multi-hypervisor meshing vs. maintainable single-zone operations.",
@@ -497,7 +497,7 @@ export const portfolioData: PortfolioData = {
       location: "Glasgow, United Kingdom",
       period: "Sept 2021 – Sept 2022",
       details: [
-        "Academic Standing: 2.1 Merit.",
+        "Academic Standing: Merit.",
         "Relevant Distributed Systems Coursework: Distributed Systems Architecture, Cloud Computing Infrastructure, Advanced Software Engineering Methodologies, Scalable Web Architectures, Systems Security.",
       ],
     },
