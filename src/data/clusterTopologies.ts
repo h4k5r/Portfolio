@@ -700,7 +700,7 @@ export const CLUSTER_TOPOLOGIES: Record<
     shortLabel: "3-cluster HA evaluation",
     status: "Evaluation",
     statusColor: "#4C8DFF",
-    subtitle: "UKRI STFC (ISIS) · 3-hypervisor benchmark (2024)",
+    subtitle: "UKRI STFC (ISIS) · 3-hypervisor benchmark (2026)",
     overview:
       "Evaluation platform spanning OpenStack, Proxmox, and Hyper-V — each running an 8-node Kubeadm cluster (2 LB, 3 CP, 3 workers) provisioned with Terraform and Ansible, joined via Cilium Cluster Mesh and fronted by DNS round-robin (no single central load balancer) with active health checks, connected to external S3 object storage and external databases.",
     outcome:
@@ -756,7 +756,7 @@ export const CLUSTER_TOPOLOGIES: Record<
         ],
         notes: [
           "8 nodes total: 2 load balancers, 3 small control plane nodes, 3 large worker nodes.",
-          "Part of the 2024 evaluation (not production).",
+          "Part of the 2026 evaluation (not production).",
         ],
         accentHex: "#ED1844",
         baseColor: 0x191013,

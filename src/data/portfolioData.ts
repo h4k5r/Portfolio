@@ -404,7 +404,7 @@ export const portfolioData: PortfolioData = {
       title: "Multi-Cluster HA Failover Evaluation",
       subtitle: "3-Cluster Multi-Hypervisor Benchmark",
       organization: "UKRI STFC (ISIS)",
-      period: "Late 2024",
+      period: "Feb 2026 – Sept 2026",
       status: "EVALUATION",
       description:
         "Engineered a 3-cluster HA evaluation platform across OpenStack, Proxmox, and Hyper-V to benchmark multi-hypervisor meshing vs. maintainable single-zone operations.",
@@ -445,7 +445,7 @@ export const portfolioData: PortfolioData = {
       title: "Resource Allocation & Legacy Rescue",
       subtitle: "Modular Rewrite Under 3-Month Shutdown Deadline",
       organization: "UKRI STFC (ISIS)",
-      period: "2024",
+      period: "Sept 2025 – Feb 2026",
       status: "PROD",
       description:
         "Productionized a resource allocation and cost award system facing a hard 3-month shutdown deadline by refactoring a monolithic prototype into modular TypeScript/Express services.",
