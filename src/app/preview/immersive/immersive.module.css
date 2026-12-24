@@ -1,0 +1,374 @@
+/* One screen, no page scrolling: panels swap in place over the 3D world. */
+.page {
+  /* Text starts further in on very wide screens so it stays near the scene. */
+  --edge: max(clamp(1rem, 4vw, 4rem), calc((100vw - 110rem) / 2));
+  --top: 4.5rem;
+  --bottom: 4.5rem;
+
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overscroll-behavior: none;
+}
+
+.page code {
+  font-family: var(--font-machine), monospace;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+.page ul {
+  padding-left: 1.1rem;
+}
+
+/* Hides the world behind the text column, so nothing runs under the text. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--bg-canvas) calc(var(--edge) + 36rem),
+    transparent calc(var(--edge) + 42rem)
+  );
+  pointer-events: none;
+}
+
+.masthead,
+.pager {
+  position: absolute;
+  left: var(--edge);
+  z-index: 2;
+}
+
+.masthead {
+  top: 0;
+}
+
+.masthead nav {
+  display: flex;
+  gap: 1.75rem;
+  padding-top: 1rem;
+}
+
+.masthead a {
+  padding: 0.4rem 0;
+  color: var(--text-muted);
+}
+
+.masthead a:hover {
+  color: var(--text-primary);
+}
+
+.masthead a[aria-current] {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-cobalt);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+.pager {
+  bottom: 1rem;
+}
+
+.pager button {
+  padding: 0.6rem 0;
+  color: var(--text-body);
+  font-size: 1rem;
+}
+
+.pager button:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* Clicks pass through empty space to the world, but not through text. */
+.panel {
+  position: absolute;
+  inset: var(--top) var(--edge) var(--bottom);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  /* The old text is gone before the new text starts to appear. */
+  transition: opacity 180ms, visibility 0s 180ms;
+}
+
+.panel[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 350ms 650ms, visibility 0s 650ms;
+}
+
+/* Scrolls only when the text is taller than the screen. */
+.text {
+  width: min(100%, 36rem);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel[data-active="true"] .text,
+.panel[data-active="true"] .console {
+  pointer-events: auto;
+}
+
+.panel h1 {
+  font-size: clamp(2.75rem, 5.2vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.actions a {
+  padding: 0.65rem 0 0.5rem;
+  font-weight: 700;
+}
+
+.actions a:hover {
+  text-decoration: underline;
+}
+
+.actions .primary {
+  padding-inline: 1.5rem;
+  background: var(--accent-cobalt);
+  color: var(--bg-canvas);
+}
+
+.actions .primary:hover {
+  background: var(--accent-cobalt-hover);
+  text-decoration: none;
+}
+
+.console {
+  position: absolute;
+  right: 0;
+  bottom: -2.5rem;
+  width: min(46%, 38rem);
+}
+
+.note {
+  min-height: 3.1em;
+  color: var(--text-body);
+}
+
+.note code {
+  margin-right: 0.4em;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.simulation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.simulation button {
+  min-width: 11.5rem;
+  padding: 0.5rem 0.9rem 0.4rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+  color: var(--text-body);
+  font-size: inherit;
+}
+
+.simulation button:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.panel h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.panel h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.panel ul,
+.panel h3 + p,
+.panel h2 + p {
+  margin-top: 0.6rem;
+}
+
+.panel .meta {
+  margin-top: 0;
+  color: var(--text-muted);
+}
+
+.panel dl,
+.otherProjects {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel .meta + dl {
+  margin-top: 1.25rem;
+}
+
+.panel dt {
+  font-weight: 700;
+}
+
+.panel dd,
+.otherProjects p {
+  color: var(--text-body);
+}
+
+.otherProjects h3 {
+  font-size: 1.125rem;
+}
+
+.panel .otherProjects p {
+  margin-top: 0.2rem;
+}
+
+.education {
+  margin-top: 1.25rem;
+}
+
+.education h3 {
+  font-size: 1.0625rem;
+}
+
+.link {
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--accent-cobalt);
+  font-weight: 600;
+}
+
+.link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* Laptop-height windows: tighten up so each panel still fits. */
+@media (max-height: 820px) and (min-width: 861px) {
+  .page {
+    --top: 3.75rem;
+    --bottom: 3.75rem;
+
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .text {
+    width: min(100%, 35rem);
+  }
+
+  .panel h2 {
+    margin-bottom: 0.75rem;
+    font-size: 2rem;
+  }
+
+  .panel h3 {
+    font-size: 1.1875rem;
+  }
+
+  .panel dl {
+    gap: 0.7rem;
+  }
+
+  .panel .meta + dl {
+    margin-top: 0.8rem;
+  }
+
+  .link {
+    padding: 0.1rem 0;
+  }
+}
+
+/* Narrow screens: the world sits above the text, not beside it. */
+@media (max-width: 860px) {
+  .page {
+    --top: 44svh;
+    --bottom: 3.75rem;
+
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .shade {
+    background: linear-gradient(
+      var(--bg-canvas) 3.5rem,
+      transparent 5.5rem 36%,
+      var(--bg-canvas) 43%
+    );
+  }
+
+  .masthead nav {
+    gap: 1.1rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Contact is the last panel, and the row only fits four links. */
+  .masthead a:last-child {
+    display: none;
+  }
+
+  .panel {
+    align-items: flex-start;
+  }
+
+  /* The fade shows that there is more text to scroll to. */
+  .text {
+    width: 100%;
+    padding-bottom: 1.5rem;
+    mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent);
+  }
+
+  .panel h2 {
+    margin-bottom: 0.9rem;
+  }
+
+  .actions {
+    margin-top: 1.25rem;
+  }
+
+  .console {
+    position: static;
+    width: auto;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-active="true"] {
+    transition: none;
+  }
+}

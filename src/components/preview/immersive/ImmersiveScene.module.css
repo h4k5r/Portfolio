@@ -1,0 +1,52 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+}
+
+.labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.label,
+.part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Shown by the scene once it knows where the label goes. */
+  visibility: hidden;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-shadow: 0 0 6px var(--bg-canvas), 0 0 2px var(--bg-canvas);
+}
+
+.part {
+  padding: 0.35rem 0.5rem;
+  font-family: var(--font-machine), monospace;
+  pointer-events: auto;
+}
+
+.part:hover {
+  text-decoration: underline;
+}
+
+.part[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.part[data-down="true"] {
+  color: #ff5a78;
+  text-decoration: line-through;
+}
+
+@media (max-width: 860px) {
+  .label,
+  .part {
+    font-size: 0.8125rem;
+  }
+}
