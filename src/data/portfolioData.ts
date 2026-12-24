@@ -265,7 +265,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           label: "GitOps Continuous Delivery Engine",
-          text: "Bootstrapped an enterprise GitOps delivery engine with ArgoCD and self-hosted CI/CD runners via GitHub Actions ARC across 20+ applications and repositories; eliminated manual deployment drift while maintaining Jenkins for legacy pipeline compatibility.",
+          text: "Rebuilt an inherited ArgoCD setup into a reliable GitOps delivery engine and introduced self-hosted CI/CD runners via GitHub Actions ARC across 20+ applications and repositories; eliminated manual deployment drift while maintaining Jenkins for legacy pipeline compatibility.",
         },
         {
           label: "Centralized Observability Stack (LGTM)",
