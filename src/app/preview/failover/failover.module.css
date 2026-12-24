@@ -1,0 +1,341 @@
+.page {
+  /* The live site's palette, from globals.css. */
+  --bg: var(--bg-canvas);
+  --text: var(--text-primary);
+  --body: var(--text-body);
+  --muted: var(--text-muted);
+  --rule: var(--border-grid);
+  --infra: var(--accent-cobalt);
+  --prod: var(--status-verified);
+  --dev: var(--text-muted);
+  --fault: #ed1844;
+  --label: var(--text-primary);
+  --plate: var(--bg-surface);
+  --face-top: #262b33;
+  --face-left: var(--bg-hover);
+  --face-right: var(--bg-elevated);
+
+  min-height: 100vh;
+  /* Side padding grows on wide screens so the content stays 82rem wide. */
+  padding: 0 max(clamp(1rem, 4vw, 4rem), calc((100% - 82rem) / 2)) 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page code {
+  font-family: var(--font-machine), monospace;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+.page ul {
+  padding-left: 1.1rem;
+}
+
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  padding: 1rem 0;
+}
+
+.masthead a {
+  padding: 0.4rem 0;
+  color: var(--muted);
+}
+
+.masthead a:hover,
+.link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 1.5rem 3rem;
+  align-items: start;
+  padding: clamp(0.5rem, 1.5vw, 1.25rem) 0 2rem;
+}
+
+.intro h1 {
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.intro p {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.actions a {
+  padding: 0.65rem 0 0.5rem;
+  font-weight: 700;
+}
+
+.actions a:hover {
+  text-decoration: underline;
+}
+
+.actions .primary {
+  padding-inline: 1.5rem;
+  background: var(--accent-cobalt);
+  color: var(--bg-canvas);
+}
+
+.actions .primary:hover {
+  background: var(--accent-cobalt-hover);
+  text-decoration: none;
+}
+
+/* Kept quiet: it belongs to the drawing, not to the page's main actions. */
+.simulation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.simulation button {
+  /* As wide as its longer label, so the text beside it stays put. */
+  min-width: 11.5rem;
+  padding: 0.5rem 0.9rem 0.4rem;
+  border: 1px solid var(--border-strong);
+  color: var(--body);
+  font-size: inherit;
+}
+
+.simulation button:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.stage {
+  --label-size: 27px;
+  /* WebGL draws lines one device pixel wide, so match that here. */
+  --line: 1px;
+  --route: var(--line);
+  --route-live: var(--line);
+}
+
+.stage .drawing {
+  height: auto;
+  aspect-ratio: 1280 / 570;
+}
+
+@media (min-resolution: 1.25dppx) {
+  .stage {
+    --line: 0.8px;
+  }
+}
+
+@media (min-resolution: 1.5dppx) {
+  .stage {
+    --line: 0.625px;
+  }
+}
+
+@media (min-resolution: 2dppx) {
+  .stage {
+    --line: 0.5px;
+  }
+}
+
+/* Room for two lines, so the page doesn't move as notes change. */
+.partNote {
+  min-height: 3.2em;
+  margin-top: 0.75rem;
+  color: var(--body);
+}
+
+.partNote code {
+  margin-right: 0.4em;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.section {
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 0;
+}
+
+.section h2,
+.footer h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.section h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.section p,
+.section li,
+.section dd {
+  max-width: 68ch;
+}
+
+.link {
+  display: inline-block;
+  padding: 0.3rem 0;
+  color: var(--infra);
+  font-weight: 600;
+}
+
+.leadProjects {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3rem 4rem;
+}
+
+.leadProjects p,
+.leadProjects ul {
+  margin: 0.75rem 0;
+}
+
+.leadProjects article:first-child h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.leadProjects article:first-child > p {
+  font-size: 1.2rem;
+}
+
+.otherProjects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  margin-top: 3rem;
+}
+
+.otherProjects p {
+  margin-top: 0.5rem;
+  color: var(--body);
+}
+
+.job,
+.currentJob {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+}
+
+.job {
+  margin-top: 3rem;
+}
+
+.job header p,
+.currentJob header p {
+  color: var(--muted);
+}
+
+.currentJob h3 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.currentJob dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+}
+
+.job dl {
+  display: grid;
+  gap: 1rem;
+}
+
+.section dt {
+  font-weight: 700;
+}
+
+.section dd {
+  color: var(--body);
+}
+
+.tools {
+  display: grid;
+  gap: 1rem;
+}
+
+.tools > div {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 0.25rem 4rem;
+}
+
+.tools dd {
+  color: var(--text);
+}
+
+.credentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 4rem;
+}
+
+.credentials ul {
+  margin-top: 0.75rem;
+}
+
+.credentials article + article {
+  margin-top: 1.5rem;
+}
+
+.footer {
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.footer h2 {
+  margin-bottom: 0.75rem;
+}
+
+.footer p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+
+@media (max-width: 860px) {
+  .stage .drawing {
+    height: clamp(230px, 44vw, 360px);
+    aspect-ratio: auto;
+  }
+
+  .hero,
+  .leadProjects,
+  .otherProjects,
+  .job,
+  .currentJob,
+  .currentJob dl,
+  .tools > div,
+  .credentials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

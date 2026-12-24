@@ -6,10 +6,13 @@ import { CLUSTER_TOPOLOGIES, type ClusterTopologySpec } from "@/data/clusterTopo
 
 interface ClusterThumbnail3DProps {
   slug: ClusterTopologySpec["slug"];
+  /** Enlarges the scene to fill more of its frame. */
+  zoom?: number;
 }
 
 export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
   slug,
+  zoom = 1,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [webglFailed, setWebglFailed] = useState(false);
@@ -58,6 +61,8 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
     );
     camera.position.set(...topology.cameraPos);
     camera.lookAt(...topology.cameraTarget);
+    camera.zoom = zoom;
+    camera.updateProjectionMatrix();
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
@@ -349,7 +354,7 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [slug]);
+  }, [slug, zoom]);
 
   if (webglFailed) return null;
 

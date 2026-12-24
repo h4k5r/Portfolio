@@ -1,0 +1,11 @@
+.thumbnail {
+  display: block;
+  height: 200px;
+  margin-bottom: 1.25rem;
+  background: var(--plate);
+  transition: background-color 150ms;
+}
+
+.thumbnail:hover {
+  background: var(--face-right);
+}
