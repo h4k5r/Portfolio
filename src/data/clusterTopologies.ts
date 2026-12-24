@@ -337,7 +337,7 @@ export const CLUSTER_TOPOLOGIES: Record<
           "Longhorn",
           "Cilium Network Policies",
           "mTLS",
-          "Prometheus / Alertmanager",
+          "Mimir",
         ],
         notes: [
           "8 nodes total: 2 load balancers, 3 small control plane nodes, 3 large worker nodes.",
@@ -704,7 +704,7 @@ export const CLUSTER_TOPOLOGIES: Record<
     overview:
       "Evaluation platform spanning OpenStack, Proxmox, and Hyper-V — each running an 8-node Kubeadm cluster (2 LB, 3 CP, 3 workers) provisioned with Terraform and Ansible, joined via Cilium Cluster Mesh and fronted by DNS round-robin (no single central load balancer) with active health checks, connected to external S3 object storage and external databases.",
     outcome:
-      "Governance outcome: multi-hypervisor meshing incurred excessive maintenance overhead, steering investment into the more maintainable single-zone model.",
+      "Outcome: run alongside the single-zone platform, the evaluation showed that multi-hypervisor meshing carried too much maintenance overhead, confirming the simpler single-zone design.",
     cameraPos: [12.4, 10.6, 16.4],
     cameraTarget: [0, 0, 0.8],
     frustumSize: 12.6,

@@ -231,8 +231,6 @@ export const portfolioData: PortfolioData = {
         "Tempo",
         "Mimir",
         "OpenTelemetry Collector",
-        "Prometheus",
-        "Alertmanager",
       ],
       projectIds: ["self-managed-k8s", "otel-collector"],
     },
@@ -271,11 +269,15 @@ export const portfolioData: PortfolioData = {
         },
         {
           label: "Centralized Observability Stack (LGTM)",
-          text: "Deployed and standardized the full LGTM telemetry stack (Loki, Grafana, Tempo, Mimir) across all 5 clusters and 20+ services; unified log aggregation, high-cardinality Prometheus metrics, and distributed tracing to streamline incident diagnosis.",
+          text: "Deployed and standardized the full LGTM telemetry stack (Loki, Grafana, Tempo, Mimir) across all 5 clusters and 20+ services; unified log aggregation, metrics in Mimir, and distributed tracing to streamline incident diagnosis.",
         },
         {
           label: "Multi-Cluster Mesh & High-Availability Evaluation",
           text: "Engineered a 3-cluster high-availability evaluation platform across OpenStack, Proxmox, and Hyper-V using Terraform, Ansible, Kubeadm, and Cilium Cluster Mesh; used DNS round-robin across floating IPs pointing to HAProxy load balancers with active health checks, and integrated stateful operators (RabbitMQ, KeyDB replication).",
+        },
+        {
+          label: "Infrastructure as Code (Terraform & OpenStack)",
+          text: "Managed OpenStack VMs, networks, routers, security groups and rules, and load balancers as code with Terraform for the evaluation, and to quickly spin up isolated Kubernetes test clusters.",
         },
         {
           label: "Zero-Trust Security & Secrets Governance",
@@ -294,8 +296,8 @@ export const portfolioData: PortfolioData = {
         "GitHub Actions ARC",
         "Jenkins",
         "LGTM Stack",
-        "Prometheus",
         "Terraform",
+        "OpenStack",
         "Ansible",
         "Cilium",
         "HAProxy",
@@ -411,7 +413,7 @@ export const portfolioData: PortfolioData = {
       highlights: [
         "Automated infrastructure provisioning using Terraform & Ansible",
         "Cross-node networking and routing via Cilium Cluster Mesh & HAProxy health checks",
-        "Evaluated stateful operators (RabbitMQ, KeyDB replication); steered org toward simpler single-zone clusters",
+        "Evaluated stateful operators (RabbitMQ, KeyDB replication); run alongside the single-zone platform, it confirmed the simpler design",
       ],
       technologies: [
         "Terraform",
