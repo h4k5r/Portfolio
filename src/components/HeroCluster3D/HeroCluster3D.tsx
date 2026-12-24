@@ -2,6 +2,16 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { Line2 } from "three/examples/jsm/lines/Line2.js";
+import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
+import type { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
+import {
+  edgeGeometry,
+  flatOutline,
+  surfaceMaterial,
+  wideLineMaterial,
+} from "@/components/three/wideLines";
 
 export interface HeroClusterInfo {
   id: string;
@@ -224,12 +234,11 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
     };
 
     // Crisp hairline base schematic frame underneath all clusters
-    const baseFrameGeo = trackGeo(new THREE.BoxGeometry(7.2, 0.04, 5.8));
-    const baseEdgesGeo = trackGeo(new THREE.EdgesGeometry(baseFrameGeo));
+    const baseEdgesGeo = trackGeo(flatOutline(7.2, 5.8));
     const baseEdgesMat = trackMat(
-      new THREE.LineBasicMaterial({ color: 0x22262c, transparent: true, opacity: 0.9 })
+      wideLineMaterial({ color: 0x22262c, transparent: true, opacity: 0.9 })
     );
-    const baseEdges = new THREE.LineSegments(baseEdgesGeo, baseEdgesMat);
+    const baseEdges = new LineSegments2(baseEdgesGeo, baseEdgesMat);
     baseEdges.position.set(0, -0.44, -0.15);
     root.add(baseEdges);
 
@@ -258,7 +267,7 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
       string,
       {
         group: THREE.Group;
-        edgeMat: THREE.LineBasicMaterial;
+        edgeMat: LineMaterial;
         baseEdgeColor: number;
         accentColor: number;
         pos: THREE.Vector3;
@@ -277,7 +286,7 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
       const plateHeight = h / c.layers;
       const seamGap = 0.04;
       const edgeMat = trackMat(
-        new THREE.LineBasicMaterial({
+        wideLineMaterial({
           color: c.edgeColor,
           transparent: true,
           opacity: 0.9,
@@ -288,7 +297,7 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
         const yOffset = -0.36 + plateHeight / 2 + i * (plateHeight + seamGap);
         const plateGeo = trackGeo(new THREE.BoxGeometry(w, plateHeight, d));
         const plateMat = trackMat(
-          new THREE.MeshStandardMaterial({
+          surfaceMaterial({
             color: c.baseColor,
             roughness: 0.92,
             metalness: 0.08,
@@ -300,8 +309,8 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
         group.add(plate);
         hitMeshes.push(plate);
 
-        const edgeGeo = trackGeo(new THREE.EdgesGeometry(plateGeo));
-        const edges = new THREE.LineSegments(edgeGeo, edgeMat);
+        const edgeGeo = trackGeo(edgeGeometry(plateGeo));
+        const edges = new LineSegments2(edgeGeo, edgeMat);
         edges.position.y = yOffset;
         group.add(edges);
       }
@@ -318,12 +327,11 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
       group.add(bar);
 
       // Quiet pedestal footprint line anchored to base plane
-      const footBoxGeo = trackGeo(new THREE.BoxGeometry(w + 0.14, 0.01, d + 0.14));
-      const footGeo = trackGeo(new THREE.EdgesGeometry(footBoxGeo));
+      const footGeo = trackGeo(flatOutline(w + 0.14, d + 0.14));
       const footMat = trackMat(
-        new THREE.LineBasicMaterial({ color: 0x22262c, transparent: true, opacity: 0.7 })
+        wideLineMaterial({ color: 0x22262c, transparent: true, opacity: 0.7 })
       );
-      const foot = new THREE.LineSegments(footGeo, footMat);
+      const foot = new LineSegments2(footGeo, footMat);
       foot.position.y = -0.43;
       group.add(foot);
 
@@ -373,10 +381,10 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
             end,
           ];
 
-      const lineGeo = trackGeo(new THREE.BufferGeometry().setFromPoints(points));
+      const lineGeo = trackGeo(new LineGeometry().setFromPoints(points));
       const lineMat = link.dashed
         ? trackMat(
-            new THREE.LineDashedMaterial({
+            wideLineMaterial({
               color: link.color,
               dashSize: 0.16,
               gapSize: 0.14,
@@ -385,13 +393,13 @@ export const HeroCluster3D: React.FC<HeroCluster3DProps> = ({
             })
           )
         : trackMat(
-            new THREE.LineBasicMaterial({
+            wideLineMaterial({
               color: link.color,
               transparent: true,
               opacity: 0.68,
             })
           );
-      const line = new THREE.Line(lineGeo, lineMat);
+      const line = new Line2(lineGeo, lineMat);
       if (link.dashed) line.computeLineDistances();
       root.add(line);
 

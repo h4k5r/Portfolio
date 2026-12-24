@@ -2,6 +2,16 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { Line2 } from "three/examples/jsm/lines/Line2.js";
+import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
+import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
+import {
+  edgeGeometry,
+  fitLineWidth,
+  flatOutline,
+  surfaceMaterial,
+  wideLineMaterial,
+} from "@/components/three/wideLines";
 import { CLUSTER_TOPOLOGIES, type ClusterTopologySpec } from "@/data/clusterTopologies";
 
 interface ClusterThumbnail3DProps {
@@ -93,7 +103,7 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
         const [zx, zz] = z.center;
         const plateGeo = trackGeo(new THREE.BoxGeometry(zw, 0.025, zd));
         const plateMat = trackMat(
-          new THREE.MeshStandardMaterial({
+          surfaceMaterial({
             color: z.fillColor,
             roughness: 0.96,
             metalness: 0.04,
@@ -103,27 +113,26 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
         plate.position.set(zx, -0.45, zz);
         root.add(plate);
 
-        const edgesGeo = trackGeo(new THREE.EdgesGeometry(plateGeo));
+        const edgesGeo = trackGeo(flatOutline(zw, zd));
         const edgeMat = trackMat(
-          new THREE.LineBasicMaterial({
+          wideLineMaterial({
             color: z.color,
             transparent: true,
             opacity: 0.6,
           })
         );
-        const frame = new THREE.LineSegments(edgesGeo, edgeMat);
-        frame.position.set(zx, -0.445, zz);
+        const frame = new LineSegments2(edgesGeo, edgeMat);
+        frame.position.set(zx, -0.436, zz);
         root.add(frame);
       }
     } else {
       const [bw, bd] = topology.baseSize;
       const baseCenterZ = topology.cameraTarget[2];
-      const baseBox = trackGeo(new THREE.BoxGeometry(bw, 0.03, bd));
-      const baseEdgesGeo = trackGeo(new THREE.EdgesGeometry(baseBox));
+      const baseEdgesGeo = trackGeo(flatOutline(bw, bd));
       const baseMat = trackMat(
-        new THREE.LineBasicMaterial({ color: 0x22262c, transparent: true, opacity: 0.9 })
+        wideLineMaterial({ color: 0x22262c, transparent: true, opacity: 0.9 })
       );
-      const baseFrame = new THREE.LineSegments(baseEdgesGeo, baseMat);
+      const baseFrame = new LineSegments2(baseEdgesGeo, baseMat);
       baseFrame.position.set(0, -0.44, baseCenterZ);
       root.add(baseFrame);
     }
@@ -140,7 +149,7 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
       const plateHeight = h / c.layers;
       const seamGap = 0.04;
       const edgeMat = trackMat(
-        new THREE.LineBasicMaterial({
+        wideLineMaterial({
           color: c.edgeColor,
           transparent: true,
           opacity: 0.92,
@@ -151,7 +160,7 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
         const yOffset = -0.36 + plateHeight / 2 + i * (plateHeight + seamGap);
         const plateGeo = trackGeo(new THREE.BoxGeometry(w, plateHeight, d));
         const plateMat = trackMat(
-          new THREE.MeshStandardMaterial({
+          surfaceMaterial({
             color: c.baseColor,
             roughness: 0.92,
             metalness: 0.08,
@@ -161,8 +170,8 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
         plate.position.y = yOffset;
         group.add(plate);
 
-        const edgeGeo = trackGeo(new THREE.EdgesGeometry(plateGeo));
-        const edges = new THREE.LineSegments(edgeGeo, edgeMat);
+        const edgeGeo = trackGeo(edgeGeometry(plateGeo));
+        const edges = new LineSegments2(edgeGeo, edgeMat);
         edges.position.y = yOffset;
         group.add(edges);
       }
@@ -204,10 +213,10 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
             end,
           ];
 
-      const lineGeo = trackGeo(new THREE.BufferGeometry().setFromPoints(points));
+      const lineGeo = trackGeo(new LineGeometry().setFromPoints(points));
       const lineMat = link.dashed
         ? trackMat(
-            new THREE.LineDashedMaterial({
+            wideLineMaterial({
               color: link.color,
               dashSize: 0.16,
               gapSize: 0.14,
@@ -216,13 +225,13 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
             })
           )
         : trackMat(
-            new THREE.LineBasicMaterial({
+            wideLineMaterial({
               color: link.color,
               transparent: true,
               opacity: 0.68,
             })
           );
-      const line = new THREE.Line(lineGeo, lineMat);
+      const line = new Line2(lineGeo, lineMat);
       if (link.dashed) line.computeLineDistances();
       root.add(line);
 
@@ -280,6 +289,7 @@ export const ClusterThumbnail3D: React.FC<ClusterThumbnail3DProps> = ({
         camera.bottom = -size / 2;
         camera.updateProjectionMatrix();
         renderer.setSize(cw, ch);
+        fitLineWidth(materials, cw);
         // Resizing clears the canvas, and no loop redraws it under reduced motion
         renderer.render(scene, camera);
       }

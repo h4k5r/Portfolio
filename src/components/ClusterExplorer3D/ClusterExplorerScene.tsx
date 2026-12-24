@@ -3,6 +3,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { Line2 } from "three/examples/jsm/lines/Line2.js";
+import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
+import type { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
+import {
+  edgeGeometry,
+  fitLineWidth,
+  flatOutline,
+  surfaceMaterial,
+  wideLineMaterial,
+} from "@/components/three/wideLines";
 import type { ClusterTopologySpec } from "@/data/clusterTopologies";
 
 export interface SelectedNodeInfo {
@@ -362,7 +373,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
     // Separate zone planes (Infra / Prod / Dev) when defined, else single base frame
     const zoneVisuals: Array<{
       id: string;
-      edgeMat: THREE.LineBasicMaterial;
+      edgeMat: LineMaterial;
       baseColor: number;
     }> = [];
 
@@ -372,7 +383,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
         const [zx, zz] = z.center;
         const plateGeo = trackGeo(new THREE.BoxGeometry(zw, 0.025, zd));
         const plateMat = trackMat(
-          new THREE.MeshStandardMaterial({
+          surfaceMaterial({
             color: z.fillColor,
             roughness: 0.96,
             metalness: 0.04,
@@ -382,16 +393,16 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
         plate.position.set(zx, -0.45, zz);
         root.add(plate);
 
-        const edgesGeo = trackGeo(new THREE.EdgesGeometry(plateGeo));
+        const edgesGeo = trackGeo(flatOutline(zw, zd));
         const edgeMat = trackMat(
-          new THREE.LineBasicMaterial({
+          wideLineMaterial({
             color: z.color,
             transparent: true,
             opacity: 0.58,
           })
         );
-        const frame = new THREE.LineSegments(edgesGeo, edgeMat);
-        frame.position.set(zx, -0.445, zz);
+        const frame = new LineSegments2(edgesGeo, edgeMat);
+        frame.position.set(zx, -0.436, zz);
         root.add(frame);
 
         // Subtle internal crosshair inside each zone plane
@@ -422,12 +433,11 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
     } else {
       const [bw, bd] = topology.baseSize;
       const baseCenterZ = topology.cameraTarget[2];
-      const baseBox = trackGeo(new THREE.BoxGeometry(bw, 0.02, bd));
-      const baseEdgesGeo = trackGeo(new THREE.EdgesGeometry(baseBox));
+      const baseEdgesGeo = trackGeo(flatOutline(bw, bd));
       const baseMat = trackMat(
-        new THREE.LineBasicMaterial({ color: 0x22262c, transparent: true, opacity: 0.95 })
+        wideLineMaterial({ color: 0x22262c, transparent: true, opacity: 0.95 })
       );
-      const baseFrame = new THREE.LineSegments(baseEdgesGeo, baseMat);
+      const baseFrame = new LineSegments2(baseEdgesGeo, baseMat);
       baseFrame.position.set(0, -0.44, baseCenterZ);
       root.add(baseFrame);
 
@@ -459,7 +469,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
     const clusterVisuals = new Map<
       string,
       {
-        edgeMat: THREE.LineBasicMaterial | THREE.LineDashedMaterial;
+        edgeMat: LineMaterial;
         baseEdgeColor: number;
         pos: THREE.Vector3;
         size: [number, number, number];
@@ -469,7 +479,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       nodeId: string;
       clusterId: string;
       meshMat: THREE.MeshStandardMaterial;
-      edgeMat: THREE.LineBasicMaterial;
+      edgeMat: LineMaterial;
       baseFill: number;
       baseEdge: number;
       info: SelectedNodeInfo;
@@ -490,7 +500,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
     ) => {
       const geo = trackGeo(new THREE.BoxGeometry(w, h, d));
       const mat = trackMat(
-        new THREE.MeshStandardMaterial({
+        surfaceMaterial({
           color: fillHex,
           roughness: 0.88,
           metalness: 0.1,
@@ -505,14 +515,14 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       hitMeshes.push(mesh);
 
       const eMat = trackMat(
-        new THREE.LineBasicMaterial({
+        wideLineMaterial({
           color: edgeHex,
           transparent: true,
           opacity: 0.92,
         })
       );
-      const eGeo = trackGeo(new THREE.EdgesGeometry(geo));
-      const edges = new THREE.LineSegments(eGeo, eMat);
+      const eGeo = trackGeo(edgeGeometry(geo));
+      const edges = new LineSegments2(eGeo, eMat);
       edges.position.copy(mesh.position);
       group.add(edges);
 
@@ -544,7 +554,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       group.position.copy(posVec);
 
       const padEdgeMat = trackMat(
-        new THREE.LineBasicMaterial({
+        wideLineMaterial({
           color: c.edgeColor,
           transparent: true,
           opacity: 0.88,
@@ -552,11 +562,10 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       );
 
       // Cluster perimeter pad (dashed for external dependencies)
-      const padBox = trackGeo(new THREE.BoxGeometry(w, 0.04, d));
-      const padGeo = trackGeo(new THREE.EdgesGeometry(padBox));
+      const padGeo = trackGeo(flatOutline(w, d));
       const padLineMat = c.external
         ? trackMat(
-            new THREE.LineDashedMaterial({
+            wideLineMaterial({
               color: c.edgeColor,
               dashSize: 0.16,
               gapSize: 0.12,
@@ -565,7 +574,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
             })
           )
         : padEdgeMat;
-      const padFrame = new THREE.LineSegments(padGeo, padLineMat);
+      const padFrame = new LineSegments2(padGeo, padLineMat);
       padFrame.position.y = -0.4;
       if (c.external) padFrame.computeLineDistances();
       group.add(padFrame);
@@ -573,7 +582,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
       // Floor hit area (clicking empty space on pad selects the parent cluster)
       const floorGeo = trackGeo(new THREE.BoxGeometry(w, 0.02, d));
       const floorMat = trackMat(
-        new THREE.MeshStandardMaterial({
+        surfaceMaterial({
           color: c.external ? 0x0e1013 : 0x101215,
           roughness: 0.95,
           metalness: 0.04,
@@ -660,11 +669,11 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
         // Internal cluster connectivity wires (LB1 -> CP, LB2 -> Workers, CP <-> Workers)
         const wireY = baseY + 0.015;
         const addWire = (pts: THREE.Vector3[], color: number, opacity = 0.72) => {
-          const geo = trackGeo(new THREE.BufferGeometry().setFromPoints(pts));
+          const geo = trackGeo(new LineGeometry().setFromPoints(pts));
           const mat = trackMat(
-            new THREE.LineBasicMaterial({ color, transparent: true, opacity })
+            wideLineMaterial({ color, transparent: true, opacity })
           );
-          group.add(new THREE.Line(geo, mat));
+          group.add(new Line2(geo, mat));
         };
 
         const cpHalfD = 0.52 / 2;
@@ -796,9 +805,8 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
           info
         );
         for (const sy of [baseY + monoH * 0.34, baseY + monoH * 0.67]) {
-          const seamBox = trackGeo(new THREE.BoxGeometry(monoW + 0.01, 0.012, monoD + 0.01));
-          const seamGeo = trackGeo(new THREE.EdgesGeometry(seamBox));
-          const seam = new THREE.LineSegments(seamGeo, padEdgeMat);
+          const seamGeo = trackGeo(flatOutline(monoW + 0.01, monoD + 0.01));
+          const seam = new LineSegments2(seamGeo, padEdgeMat);
           seam.position.set(0, sy, 0);
           group.add(seam);
         }
@@ -1151,10 +1159,10 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
     const linkVisuals: Array<{
       from: string;
       to: string;
-      line: THREE.Line;
-      mat: THREE.LineBasicMaterial | THREE.LineDashedMaterial;
-      solidLine?: THREE.Line;
-      solidMat?: THREE.LineBasicMaterial;
+      line: Line2;
+      mat: LineMaterial;
+      solidLine?: Line2;
+      solidMat?: LineMaterial;
       baseColor: number;
       baseOpacity: number;
       isDns: boolean;
@@ -1222,10 +1230,10 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
               end,
             ];
 
-      const lineGeo = trackGeo(new THREE.BufferGeometry().setFromPoints(points));
+      const lineGeo = trackGeo(new LineGeometry().setFromPoints(points));
       const lineMat = link.dashed
         ? trackMat(
-            new THREE.LineDashedMaterial({
+            wideLineMaterial({
               color: link.color,
               dashSize: 0.2,
               gapSize: 0.16,
@@ -1234,13 +1242,13 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
             })
           )
         : trackMat(
-            new THREE.LineBasicMaterial({
+            wideLineMaterial({
               color: link.color,
               transparent: true,
               opacity: 0.75,
             })
           );
-      const line = new THREE.Line(lineGeo, lineMat);
+      const line = new Line2(lineGeo, lineMat);
       if (link.dashed) line.computeLineDistances();
       root.add(line);
 
@@ -1252,17 +1260,17 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
           : undefined;
 
       // Companion solid line for standby routes promoted to active during failover
-      let solidLine: THREE.Line | undefined;
-      let solidMat: THREE.LineBasicMaterial | undefined;
+      let solidLine: Line2 | undefined;
+      let solidMat: LineMaterial | undefined;
       if (standbyFailover) {
         solidMat = trackMat(
-          new THREE.LineBasicMaterial({
+          wideLineMaterial({
             color: standbyFailover === "prod" ? 0x34b27b : 0xf2f4f7,
             transparent: true,
             opacity: 0.96,
           })
         );
-        solidLine = new THREE.Line(lineGeo, solidMat);
+        solidLine = new Line2(lineGeo, solidMat);
         solidLine.visible = false;
         root.add(solidLine);
       }
@@ -1462,6 +1470,7 @@ export const ClusterExplorerScene: React.FC<ClusterExplorerSceneProps> = ({
         camera.bottom = -size / 2;
         camera.updateProjectionMatrix();
         renderer.setSize(cw, ch);
+        fitLineWidth(materials, cw);
       }
     });
     resizeObserver.observe(container);
